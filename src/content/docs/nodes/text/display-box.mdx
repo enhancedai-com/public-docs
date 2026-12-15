@@ -1,0 +1,32 @@
+---
+title: Output Controller (Display Box)
+description: "Show or save the final result of a flow — the node that captures what the rest of the agent produced."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Output Controller** displays and (optionally) saves the final result of a flow. Historically shown in the UI as **Display Box**, both names refer to the same node — `outputController` in the catalog.
+
+## When to use it
+
+Put an Output Controller at the end of a flow when you need to:
+
+- Surface the final text/value in the canvas so a human can read it.
+- Save the result for later retrieval (`saveOutput` on).
+- Feed the result back out to a caller through an [API Caller](/nodes/external/api-caller/) → the Output Controller is what the API response reads from.
+
+## Configuration
+
+- **text** — a fallback value shown when no upstream edge supplies data.
+- **textData** — content fed from an upstream node. When present, `textData[0].text` is used instead of **text**.
+- **saveOutput** — when on, the value is persisted alongside the run so it appears in run history and can be fetched via the API.
+
+## Output
+
+The node does not emit a downstream output; it is terminal by design. Its job is to *receive* and *expose* the result.
+
+## Related
+
+- [Data Output](/nodes/external/data-output/) — for structured output objects when the result is more than a single text field.
+- [AI Text Generator](/nodes/text/ai-text-generator/) — typical upstream for an Output Controller.
+- [FluxPrompt API reference](/api-reference/fluxprompt-api/) — how a REST caller reads the Output Controller's value.

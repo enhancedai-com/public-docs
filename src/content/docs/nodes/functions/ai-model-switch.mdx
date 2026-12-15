@@ -1,0 +1,111 @@
+---
+title: AI Model Switch
+description: ""
+---
+
+## Overview
+
+The AI Model Switch node enables you to configure and switch between different AI systems, models, and parameters dynamically within your agents. This node serves as a configuration hub that can be connected to AI text generators, image generators, or other AI nodes, allowing you to change AI settings without manually reconfiguring each individual node.
+
+## Copy ID Section
+
+- **Purpose** — Displays a unique identifier for the current configuration
+- **Copy Function** — Click the copy icon to copy the configuration ID to clipboard
+- **Use Case** — Reference specific configurations or share settings across agents
+
+## Configuration Type Selection
+
+Choose the type of AI configuration to manage:
+
+- **Dynamic Text Settings** — Configure parameters for AI text generation models
+- **Dynamic Voice Settings** — Configure parameters for AI voice generation models
+- **Selection Method** — Use the dropdown to switch between configuration types
+- **Interface Adaptation** — Configuration fields change based on selected type
+
+## System Selection
+
+- **Available Systems** — Choose from multiple AI providers including Anthropic, Gemini, OpenAI, Open Source, Groq, and Perplexity
+- **System Dropdown** — Select the AI system you want to configure
+- **Provider Options** — Each system offers different models and capabilities
+
+## Model Selection
+
+- **Model Dropdown** — Choose specific models available within the selected system
+- **Model Variants** — Options vary based on the selected AI system
+- **Capability Matching** — Select models appropriate for your intended use case
+
+## Parameter Configuration
+
+- **Max Output** — Set the maximum token limit for AI responses
+- **Additional Parameters** — Configure system-specific settings as available
+- **Value Input** — Enter numeric values or use provided controls
+
+## Send Data Function
+
+- **Configuration Export** — Click "Send Data" to apply the current configuration
+- **JSON Format** — Configuration data is formatted as JSON for compatibility
+- **Connection Point** — Configuration output can connect to AI generator nodes
+- **Dynamic Application** — Settings are applied to connected nodes when agent executes
+
+## Configuration Display
+
+- **JSON Preview** — View the current configuration in JSON format
+- **Parameter Summary** — See all configured settings in structured format
+- **Validation** — Ensure configuration is complete before sending
+
+## Configuration Management
+
+- **Setting Organization** — Create distinct configurations for different use cases or quality requirements
+- **Naming Conventions** — Use clear identifiers to distinguish between different configurations
+- **Testing** — Validate configurations with connected AI nodes before production use
+- **Documentation** — Document the purpose and expected behavior of each configuration
+
+## Model Selection Strategy
+
+- **Task Matching** — Choose AI systems and models appropriate for your specific tasks
+- **Performance Balance** — Consider trade-offs between model capability and processing speed
+- **Cost Optimization** — Select models that provide adequate quality at reasonable cost
+- **Capability Requirements** — Ensure selected models support your required features
+
+## Integration Patterns
+
+- **Centralized Configuration** — Use AI Model Switch as a central configuration point for multiple AI nodes
+- **Dynamic Switching** — Connect configuration changes to conditional logic for adaptive AI behavior
+- **A/B Testing** — Create multiple configurations to compare AI model performance
+- **Environment Management** — Use different configurations for development, testing, and production
+
+## Agent Architecture
+
+- **Configuration Distribution** — Connect AI Model Switch output to multiple AI generator nodes
+- **Conditional Logic** — Use agent conditions to switch between different AI configurations
+- **Reusability** — Create reusable configurations that can be applied across different agents
+- **Modularity** — Separate AI configuration from business logic for cleaner agent design
+
+## Performance Optimization
+
+- **Configuration Caching** — Consider how frequently configurations change versus static settings
+- **Model Loading** — Account for potential delays when switching between different AI models
+- **Resource Planning** — Plan for different resource requirements across various AI systems
+- **Error Handling** — Implement fallback configurations for unavailable models or systems
+
+## Use Cases
+
+- **Quality Tiers** — Switch between different quality levels based on user preferences or requirements
+- **Cost Management** — Dynamically select cost-appropriate models based on usage context
+- **Feature Testing** — Compare different AI models or parameters for specific tasks
+- **Adaptive Behavior** — Adjust AI configuration based on input type, user role, or other factors
+- **Multi-Environment** — Maintain separate configurations for different deployment environments
+
+The AI Model Switch provides flexible AI configuration management, enabling dynamic model selection and parameter adjustment for sophisticated AI-powered agents with centralized control and reusable configurations.
+
+---
+
+Related Articles
+
+- [Ai Text Generator](https://help.enhanced.ai/en/articles/9067270-ai-text-generator)
+- [Ai Image Generator](https://help.enhanced.ai/en/articles/9067918-ai-image-generator)
+- [API Caller](https://help.enhanced.ai/en/articles/9092327-api-caller)
+- [Ai Music Generator](https://help.enhanced.ai/en/articles/9095784-ai-music-generator)
+- [Ai Video Generator](https://help.enhanced.ai/en/articles/9236585-ai-video-generator)
+
+---

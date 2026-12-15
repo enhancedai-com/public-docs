@@ -1,0 +1,337 @@
+---
+title: "Changelog"
+description: "What's new in the FluxPrompt MCP integration."
+---
+
+## 2026-12-08 — Search Trends consolidated into Web Search
+
+**The `webTrends` node type was removed. Google Trends (keyword) and Trending Now now live inside `webSearch` as two new values of its `type` field.**
+
+- `webSearch.type` gained `"Trends"` (SerpApi `google_trends`, keyword required) and `"Trending Now"` (SerpApi `google_trends_trending_now`, no query required). All existing standard search types still work.
+- New optional `webSearch` fields: `geo`, `timeRange` (`4h` | `24h` | `48h` | `7d`, Trending Now only), `category`, `activeTrendsOnly` (Trending Now only).
+- `webTrends` is no longer in `list_node_types`, is refused by `add_node` / `update_node` / `connect_nodes`, and is not offered by the sidebar.
+- Saved `webTrends` nodes were migrated in place to `webSearch` with the equivalent `type` and field remap (`geo` preserved, `hl` → `language`, `cat` → `category`, `dateTrendsNow` → `timeRange`). Edges downstream keep working — same `output` handle, same `{ text }` output shape.
+- Trends and Trending Now execute on the Temporal worker like the rest of the standard Web Search types.
+
+## 2026-11-18 — Scheduled runs read a six-field cron correctly
+
+**A schedule registered on Temporal Schedules now fires on the day and month you set.**
+
+- The editor saves a schedule as a six-field cron expression, with seconds first. Temporal Schedules
+  read five fields (`minute hour day month weekday`), so a six-field expression was read with every
+  field shifted by one, and the month was read as a year.
+- A six-field expression now drops its seconds field before it is registered on Temporal:
+  `20 20 4 1,31 * *` is registered as `20 4 1,31 * *`. A five-field expression is registered unchanged.
+  On this path a run starts at second `00` of the minute you chose.
+- No MCP tool changed, and the MCP does not create schedules. See
+  [Schedules](/product-guide/running-agents/schedules/).
+
+## 2026-11-17 — Node categories are described
+
+**`list_node_types` now tells you what each node category means.**
+
+- **`list_node_types`** returns `categories`: one `name` and `description` per category, next to `nodeTypes`.
+- **`get_node_type`** and the `fluxprompt://node-types` resource add `categoryDescription` to each node type.
+- Nothing was removed or renamed. A client that ignores the new fields keeps working.
+
+## 2026-11-09 — Run logs, version history and export
+
+**You can read any run of an agent, undo a publish, and export an agent as JSON.**
+
+### New tools
+- **[`list_runs`](/mcp/tools/running-agents/#list_runs)** — lists an agent's runs from every trigger
+  (editor, API, webhook, schedule, chat, MCP), newest first, filtered by `status`, `trigger`, `since`
+  (`1h`, `24h`, `7d`) or a `from`/`to` range of up to 7 days within the last 30.
+- **[`get_node_input`](/mcp/tools/running-agents/#get_node_input)** — what a node received in a run,
+  redacted and cut at 20 000 characters.
+- **[`export_agent`](/mcp/tools/versioning/#export_agent)** — the nodes and edges of the live version,
+  or of a named version, in the editor's **Agent JSON** format.
+- **[`list_version_history`](/mcp/tools/versioning/#list_version_history)** — the saved states of a
+  version; on the live version, one per publish.
+- **[`rollback_version`](/mcp/tools/versioning/#rollback_version)** — restores an earlier state as a
+  new current state, the way the editor does.
+
+### Changed
+- **Reading runs needs `read`, not `execute`.** `get_run_status`, `get_run_nodes` and `get_node_output`
+  join the two new run tools on the `read` scope. They read any run the key's owner sees on the
+  **Logs** page. `run_agent` and `cancel_run` keep `execute`.
+- **Run data is marked untrusted.** Node inputs, outputs, previews and errors come inside
+  `untrustedContent`, next to `contentTrust: "untrusted"` and a `notice`.
+- **`publish_version` publishes like the editor.** It copies the version into the live version and
+  returns `deployedVersionId` and `deployedVersionName`.
+- **`create_version`** copies the live version by default, or a `sourceVersionId`, or takes `nodes`
+  and `edges` (what `export_agent` returns). On an agent without version control, the first call turns
+  it on, as the editor toggle does.
+- **The live version is read-only.** A graph write that targets the live version is refused, and so is
+  a write without `versionId` on an agent that has a live version. Call `create_version`, edit the
+  version it returns, then publish it.
+- **`list_workspaces`** returns an `access` object per workspace (`role`, `missingScopes`, `limitedBy`,
+  `howToGetMore`) and a `scopeGuide`. A refused call says which scope it needed and how to get it.
+
+## 2026-10-29 — Removed node types are marked and refused
+
+**Four node types were removed from the product. An agent that still holds one keeps working, and the tools tell you which nodes they are.**
+
+- **`get_agent`** adds `deprecated: true` and a `deprecationMessage` to a node of a removed type.
+- **`get_run_nodes`** returns `deprecatedNodes`: the removed nodes in the flow version the run used. A run skips them, so they never appear in `nodes`.
+- **`check_agent_integrity`** returns `deprecatedNodes` and does not fail `ok` because of them. `unrenderableEdges`, `missingInputs`, `wrongEdgeTypes` and `unverifiableEdges` skip the edges of a removed node. `flowEntryIssues` and `unreachableNodes` follow those edges, the way a run does.
+- **`add_node`**, **`update_node`** and **`connect_nodes`** refuse a removed type with a `validation_error`. `remove_node` still deletes the node.
+- A **`thirdPartyIntegration`** or `hubSpotCRM` node always runs in the worker. A node with an empty provider, or a provider the worker does not know, fails with a message that tells you to choose a supported provider in the node settings.
+
+## 2026-10-28 — A cancelled run reports `cancelled`
+
+**`get_run_status` reports a run you cancelled with its own status.**
+
+- **`get_run_status`** returns `status: "cancelled"` for a run cancelled while queued or while
+  processing. Before, it returned `error` with the message `Run cancelled`, the same status as a run
+  that failed on its own. The `error` field still reads `Run cancelled`.
+- **`cancel_run`** stops the node in flight within a few seconds, and no later node starts. Before,
+  a processing run could keep going and finish as `completed`.
+- A task started through the MCP Tasks primitive ends as `cancelled` when its run is cancelled.
+
+## 2026-10-15 — The AI Image Reader runs in agent runs
+
+**An `imageReaderNode` now produces its text in a full agent run, not only on its own Run.**
+
+- A full run sends **`imageReaderNode`** to the worker, also inside an `arrayNode`. Before, the run
+  skipped it and reported it completed with no output.
+- **`varInputNode`** declares **`uploadedFiles`** (name and URL pairs) and **`extractText`**. The node
+  passes the file URLs, one per line, on the `outputExtractText` handle and does not read the files.
+  To get their text, connect `outputExtractText` to an `imageReaderNode`.
+
+## 2026-10-14 — Run results match on the run id
+
+**`get_run_nodes` and `get_node_output` match a node to its run by the run's id.**
+
+- Overlapping runs of the same agent no longer show each other's nodes. A run recorded before this
+  release is still matched by its time window.
+- The tool descriptions no longer warn that worker-run nodes can be missing.
+- **`conditionNode`** describes both outputs as reachable: `true` leaves through `outputHandle-0`
+  and `false` through `outputHandle-1`, with `loopBehavior` deciding what happens on a loop.
+
+## 2026-10-08 — ClickUp nodes and integration picker values
+
+**`thirdPartyIntegration` now talks to ClickUp, and its pickers stop needing guessed ids.**
+
+### New tool
+- **`list_integration_options`** — returns the values a `thirdPartyIntegration` picker offers for one
+  field of a saved connection, as `{label, value}` items, the same list the canvas dropdown shows.
+  ClickUp's pickers chain: `team` (no context) → `space` (`{team}`) → `folder` (`{space}`, optional) →
+  `list` (`{folder}` or `{space}` for a folderless list) → `status`/`statusFilter` and `assignees`
+  (`{team}`). `taskId` has no picker — read ids from a `tasks` pull. Other providers expose their
+  pickers the same way.
+
+### Node catalogue
+- **`thirdPartyIntegration` now describes `clickup`** — the pull object types (`tasks`, `task`,
+  `spaces`, `lists`, `comments`), the write actions (`create_task`, `update_task`, `create_comment`)
+  and the fields each one names (`team`, `space`, `folder`, `list`, `taskId`, `assignees`, `priority`,
+  `includeClosed`, `includeSubtasks`, `commentText`, `notifyAll`, plus the shared `name`,
+  `description`, `status`, `statusFilter`, `tags`, `parent`, `orderBy`, `dateFrom`, `dateTo` and
+  `dueDate`).
+
+## 2026-10-02 — Every agent keeps exactly one global node
+
+**An agent built through the MCP always has one `globalStarter`, as in the builder.**
+
+- **`create_agent` with `empty: true` creates the agent with its `globalStarter`**, instead of no nodes. The result returns its id as `agent.globalStarterId`; connect from it.
+- **`add_node` refuses a second `globalStarter`** with `duplicate_global_starter`, which now names the existing one.
+- **`remove_node` never removes a `globalStarter`** (`global_starter_not_removable`), and **`update_node` cannot change its type** (`global_starter_not_retypable`).
+- The `build_flow` prompt connects from `globalStarterId` instead of adding its own `globalStarter`.
+
+## 2026-09-30 — Claude Code guide, Claude Desktop via Connectors, OAuth recommended
+
+**The connection docs now match how the clients actually connect.**
+
+- **New page [Connect Claude Code](/mcp/connect/claude-code/).** OAuth first (`claude mcp add --transport http …`, then `/mcp` → **Authenticate**), the `--header` key alternative, config scopes and troubleshooting.
+- **Claude Desktop connects through Connectors, not a config file.** Use **Customize → Connectors → Add custom connector** with an HTTPS URL and **Sign in**. The request comes from Anthropic's backend, so a local server needs a public tunnel. The `claude_desktop_config.json` and `pnpm claude:register` instructions were removed from [Local development](/mcp/connect/local-dev/).
+- **OAuth is the recommended method for users and developers in every environment**, including local. Static keys remain for header-only and machine-to-machine clients.
+- **New `pnpm mcp:dev-token`** in `back/` creates a working local key for header clients, replacing `create-dev-mcp-token.mjs`, whose key was always rejected.
+- Corrections: only `run_agent` is gated by the workspace execute switch; `list_workspaces` and `list_node_types` need no scope; `list_integrations` follows the user behind the key; `MCP_THIRDPARTY_ALLOWLIST` empty means every provider in the dispatch registry.
+
+## 2026-09-28 — `list_voices` and working voice nodes
+
+**Your AI client can now discover the voices a voice node accepts, and voice nodes have a working default.**
+
+- **New tool `list_voices`** (`read` scope) returns the voices you can pick for an AI Voice Generator node — the same list the canvas voice dropdown shows. Each item has `provider` (`elevenlabs` or `groq`), `id`, `name`, `custom` (a voice you cloned), `isDefault` and `labels`. Pass `provider` to restrict the list to one provider. The list is small and returned in full, with no pagination.
+- **Set `voiceId` (ElevenLabs) or `groqVoice` (Groq) to an `id` from that list.** `add_node` and `update_node` refuse a voice id the provider does not know instead of saving a node that cannot speak.
+- **An ElevenLabs node with no `voiceId` uses the default voice** (Adam), saves it on the node, and reports it under `appliedDefaults`.
+- PlayHT is no longer offered for voice nodes.
+
+## 2026-09-25 — `list_ai_models` exposes image capability
+
+**`list_ai_models` now reports whether each model can generate images, and how.**
+
+- **Two new booleans**, `supportsImageOutput` (the model itself returns an image, e.g. a native image
+  model or a chat model whose output includes images) and `supportsImageGenerationTool` (the model can
+  call a provider-side image-generation tool from a chat completion, e.g. OpenAI's `gpt-5-nano`/`gpt-5.5`
+  calling `image_generation`). These are two different mechanisms — a model can have either, both, or
+  neither.
+- **A derived `tools` array** (`image_generation`, `image_output`, `web_search`, `structured_output`,
+  `vision_input`, `reasoning`) that always agrees with the capability booleans — one function derives
+  both, so there is nothing to keep in sync by hand.
+- A newly approved image-capable model is offered in the picker, executed with the right call and
+  listed here with no code change — the capability is detected from the model catalog, not
+  hand-maintained per layer.
+
+## 2026-08-21 — OAuth access tokens no longer expire by default
+
+**A connection made with OAuth keeps working until you revoke it.**
+
+- **OAuth access tokens are issued without an expiry.** Before, a token that expired had no way to renew itself — FluxPrompt MCP has no refresh-token grant (only `authorization_code`) — so the connection stopped working and the only fix was to redo the consent. Manual service keys already never expired, so the two paths now agree.
+- The token response omits `expires_in` rather than announcing a lifetime the token does not have.
+- **Revoke access in [Settings → MCP Keys](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens)** whenever you want a client to stop, then reconnect the client to authorize again.
+- Self-hosted deployments can put a lifetime back with `MCP_OAUTH_TOKEN_TTL` (seconds); see [Environment variables](/mcp/environment-variables/).
+
+## 2026-08-21 — Node types resolve by their canvas name
+
+**`add_node` and `get_node_type` no longer require the raw technical type — the name a user reads on the canvas works too.**
+
+- **`list_node_types` publishes a composed `label`** — `"Front name (Technical name)"` when the sidebar name and the technical name differ (e.g. `"Display Box (Output Controller)"`), or just the one name when they match or the type has no sidebar entry.
+- **`add_node`'s `node.type` and `get_node_type`'s `type` accept any of three forms** — the technical type (`outputController`), the frontend/sidebar name (`"Display Box"`), or the composed label (`"Display Box (Output Controller)"`). Matching is case-insensitive and collapses whitespace.
+- **An unrecognised value is rejected with an error** rather than stored silently — including a plausible-looking string that is not a real type.
+
+## 2026-08-12 — Integration nodes are authorable
+
+**The third-party nodes migrated to the execution worker are now fully described, and connections are discoverable.**
+
+### New tool
+- **`list_integrations`** — the third-party connections the authorizing user may use, which is what an integration node's `integrationId` must be set to. Returns the user's own connections plus those shared with the organisation by an active member, and never a credential. A key without a user behind it is refused rather than widened to the whole workspace.
+
+### Complete node catalogue
+- `thirdPartyIntegration` no longer declares itself incomplete. All six executing providers are described — `hubspot`, `notion`, `slack`, `stripe`, `wordpress`, `zapier` — with the pull object types, the write actions and the fields each one names.
+- `hubSpotCRM` gained the write fields it never had and lost `filter`, which no panel has offered since the panels were unified. Its legacy `selectedObjectType` / `selectedResponseType` rules are now documented as the runtime actually applies them.
+- Every field that accepts an incoming edge now declares its `<field>Data` companion, and the companion reaches the executor — previously only `text` and `blobConfig` did, so an edge landed in any other field was silently ignored at run time.
+
+### Safety
+- `add_node` and `update_node` refuse an `integrationId` the authorizing user cannot reach.
+- A run that resolves a connection outside that rule is now recorded, ahead of refusing it.
+
+## 2026-08-12 — Handshake and authorization fixes
+
+**Clients that are not Claude complete the handshake, and folder writes check the destination.**
+
+### Transport
+- **A JSON-RPC notification is answered with a bare `202 Accepted`**, with no body, whatever the client's `Accept` header says — as the MCP streamable-HTTP transport requires. Clients built on the Rust `rmcp` library send `Accept: text/event-stream` on every message, so the notification that closes the handshake used to receive an SSE stream and the connection died with `Transport channel closed, when send initialized notification` and `expect accepted or json, got Sse(None)`. Codex CLI connects normally now.
+- **The spec's client notifications are accepted as a no-op** — `notifications/cancelled`, `notifications/progress`, `notifications/roots/list_changed` and `notifications/tasks/status`, alongside `notifications/initialized` — instead of being answered "method not found". Notifications also no longer count toward a token's circuit breaker, since the client never sees their outcome and cannot correct it.
+- **A retryable upstream failure is distinguishable from an MCP defect.** When the core API answers `429` or a `5xx` to an internal call, the response is now `503` with `reason: upstream_dependency_failed`, `retryable: true` and `upstreamStatus` (the status the core API returned). It was previously a bare `500 Internal server error`, which looked exactly like a fault in the MCP server itself. Retry the request.
+
+### Folders and agents
+- **`create_folder` accepts `parentId`**, creating the folder inside an existing folder — including one that belongs to a space. The space is derived from the parent, so there is no `spaceId` to pass, and write access to that space is checked. A folder still cannot be created directly at a space's root: nest it under a folder that already exists there, taking the id from `list_folders`.
+- **`move_agent` authorizes the destination** with the rule the product applies in the interface: you own the folder, it is your own personal folder, or you are a member of the folder's space. Moving an agent into another member's personal folder is refused — that path was previously unchecked.
+- **`list_agents`'s `folderId` and `folderName` are now applied.** The filters were announced on 2026-08-02 and declared by the tool, but the server dropped the arguments and quietly returned the whole workspace. No client change is needed.
+- **Agent reads are authorized per workspace.** The internal routes behind `list_agents` and `get_agent` now require the `read` scope and resolve the workspace from the key's verified binding instead of trusting a query parameter. A key that does not cover an organization can no longer read that organization's agents.
+- **A dry-run refuses what the apply would refuse.** `create_agent`, `create_folder` and `move_agent` returned from the dry-run before authorizing, so a dry-run could report that a call would work when the apply would have refused it. They now run the same checks in both modes.
+
+### Tokens
+- **Settings → MCP Keys** shows an edit icon on the scope cell, so it is clear that an existing key's scope can be changed.
+- **Scope changes propagate asymmetrically.** Removing a scope takes effect immediately; adding one can take up to about 10 seconds — the MCP server's token cache TTL (`MCP_TOKEN_CACHE_TTL`, default `10`).
+
+### Core API
+- **A missing required `spaceId` is a `400`** naming the space the request omitted, instead of a `403`. A folder that belongs to a *different* space than the `spaceId` you sent is still a `403`.
+
+*References: ClickUp `868kpwd91`, `868kpxbcm`.*
+
+## 2026-08-02 — One key, several organizations
+
+**A single OAuth authorization or service key can now cover several organizations, and each tool call says which one it targets.**
+
+- **New tool `list_workspaces`** returns every workspace the authorization covers and its scopes in each. It needs no scope and no `workspaceId`.
+- **Every other tool accepts an optional `workspaceId`** (except `list_node_types` and `get_node_type`). Omit it when the authorization covers exactly one workspace. When it covers several, a call without it is refused with `workspace_required`, and a `workspaceId` the authorization does not cover is refused as well.
+- **Scopes are per workspace**, so a key can carry `write` in one organization and only `read` in another.
+- The OAuth consent screen lets you tick several organizations, and **Generate MCP key** offers **Also grant this key access to**. See [Authentication](/mcp/authentication/#one-authorization-can-cover-multiple-workspaces).
+
+## 2026-08-02 — Phase 2 GA (authoring and running)
+
+**Your AI client can now build and run agents, not just read them.**
+
+### New tools — authoring
+- **`create_agent`**, **`update_agent`**, **`remove_agent`**, **`move_agent`** — manage agents; `empty: true` starts an agent with a blank canvas instead of the starter template.
+- **`create_folder`**, **`rename_folder`**, **`remove_folder`**, **`list_folders`** — manage the folders agents live in.
+- **`add_node`**, **`update_node`**, **`remove_node`** — build the flow. `patch.data` merges one level deep, so keys you omit are preserved.
+- **`connect_nodes`**, **`disconnect_nodes`** — wire nodes. Handles default from the node types being connected; `connect_nodes` also auto-fills the companion data edge and the target's `<field>Data` entry when the target has one unambiguous data field.
+- **`get_node_type`**, **`list_ai_models`** — fetch one node type's schema, or the models this workspace has enabled.
+
+### New tools — versioning and running
+- **`create_version`**, **`list_versions`**, **`publish_version`** — snapshot the working copy, browse history, deploy a version.
+- **`run_agent`**, **`get_run_status`**, **`cancel_run`** — dispatch a run, poll it, cancel one in flight.
+
+### New primitives
+- **Prompts** — `build_flow`, `edit_agent`, `organize_workspace`, `run_agent_recipe`: ready-made tool sequences for the common tasks.
+- **Resources** — `fluxprompt://models` and `fluxprompt://node-types`, attachable as conversation context.
+
+### Safety model
+- **Every write tool is dry-run by default.** Applying requires both `dryRun: false` and an `idempotencyKey`; a replay with the same key and payload returns the cached result instead of acting twice.
+- **`expectedVersion`** rejects a write with `version_conflict` if someone changed the agent since you read it.
+- **Two new scopes** — `write` and `execute`, alongside `read`. Non-admin members' keys are clamped to `read` unless a workspace admin allows non-admin privileged keys. Two workspace switches (`mcp.writes.enabled`, `mcp.execute.enabled`) gate writes and runs independently of the key.
+- Runs started over MCP are billed and audited against the owner of the key that started them, and the triggering client appears in the agent's execution history.
+
+### Node placement
+- **`add_node` places nodes itself.** `position` is optional: the server picks the first free slot at or to the right of your hint, and continues the flow to the right of the rightmost node when you omit it. Existing nodes are never moved; `placementAdjusted: true` tells you it moved yours. Node footprints come from measured sizes per node type, so spacing matches how big the node actually renders. Clients no longer need to invent coordinates — and should not.
+
+### Folders
+- **`list_agents` can be scoped to a folder.** Pass `folderId`, or `folderName` when only one folder carries that name. Previously a client could create an agent *into* a folder but never list what was *in* one.
+- **Every agent says where it lives.** `list_agents` items and the `get_agent` payload now carry `folderId` and `folderName`.
+- **Same-named folders are distinguishable.** `list_folders` now returns `scope` (`space` or `personal`), `spaceId` and `spaceName`. A workspace legitimately holds several folders sharing a name — each member has personal folders and each space has its own, seeded with the same starter names — and nothing in the response used to tell them apart. `folderName` resolution fails with `folder_name_ambiguous` and names the candidates rather than guessing.
+- A `folderId` from another workspace returns `folder_not_found` instead of an empty page, so an empty result always means the folder is empty.
+
+### Pagination
+- List tools moved to **cursor-based pagination** (MCP 2025-11-25): pass the previous response's `nextCursor` as `cursor`. Cursors are opaque — do not parse, build, or reuse one across tools.
+- **A cursor is now bound to the filters that produced it.** Reusing a `list_agents` cursor after changing `folderId`, `folderName` or `search` is rejected with an error saying the query changed. It previously carried only an offset, so the same mistake silently skipped or repeated rows. Resend the same filters alongside the cursor, or start again without one.
+- **Listings are ordered deterministically** by the product's own display order with a stable tiebreaker, so paging can no longer shuffle same-named rows between pages.
+
+### Fixes
+- **`webSearch` exposes `queryData`**, so an edge-linked variable actually reaches the node. It previously advertised only a plain `query` (plus a `maxResults` field that did not exist).
+- **Option-only fields now declare an `enum`.** `dynamicSettingsNode.selectedOption` (`text` | `voice`) and `fluxObject.selectedType` were typed as free strings; an unrecognised value is stored without complaint and then matches nothing, leaving the node rendered with no panel selected.
+- **`create_version`/`publish_version` activate version control** on the agent. Version-scoped reads, writes and runs were silently broken until a version existed.
+
+### Corrections after end-to-end validation
+
+**The node catalogue now describes what the executor actually does.** Every node type was authored and run through the MCP against a real stack, and the catalogue was corrected where it disagreed with reality.
+
+#### Write tools report two new things
+- **`invalidEnumValues`** — naming a value you sent that is outside the declared enum, and the values that are allowed. Previously such a value was accepted silently and the node became a no-op: it saved, the run reported `completed`, and it produced nothing.
+- **`missingRequiredFields`** (on `check_agent_integrity`) — naming a required field left empty. Reported, not refused: some declared-required fields are not needed at run time.
+
+#### Catalogue corrections
+- **`fileSave.files`** entries are objects (`{ id, value, fileName }`), not strings. A string was destructured by the executor and the file was lost, with no error raised.
+- **`commandContentNode.nameSpace`** is the namespace object (`{ id, name }`), not its name. A plain string made every run fail with `id or nameSpace is required`.
+- **`arrayNode`** now declares **`processorArray`**, the field the executor actually iterates. Setting only `content` produced a node that completed without iterating anything.
+- **Enums extended** with values real flows use: `Raw Files` (`pushData`/`pullData`), `Shop`/`Shopping`/`Lens`/`Patent Details` (`webSearch`), `brightData` (`webCrawling`).
+- **`required` corrected** where the run does not need the field: `counterNode.counterMode`, `conditionNode.conditions`, `arrayNode.content`.
+- **Eleven node types now warn that they produce no output during a run** (`imageReaderNode`, `animationNode`, `commandMusicNode`, `storedDataCaller`, `deepRefNode`, `documentSummarizer`, `webAmazon`, `webTrends`, `usCensusNode`, `secApiNode`, `hubSpotCRM`). Their work happens in the builder, not in a flow execution.
+
+#### Fixes
+- **`connect_nodes`** wires the data edge for every type whose handle declares a field — previously some types received only the control edge, so the upstream value never arrived.
+- **`connect_nodes`** accepts a second edge between the same pair when you pass explicit handles, which is required to wire `promptIn`/`instructionIn`/`personaIn` alongside the execution edge.
+- **`create_agent`** works with folders that belong to a space. It previously refused them with a message naming a parameter the tool did not accept.
+- **`get_run_nodes`** now returns nodes executed by the worker. They were previously absent, which made a completed AI node look like it never started.
+
+## 2026-06-24 — Fixes
+
+**`list_agents` pagination is now enforced server-side.**
+
+- `list_agents` now honors `limit` (default 20, max 200) and `offset`, and always returns `{ agents, total }`. Earlier builds accepted these parameters but ignored them and returned the full, unbounded list. No client changes are needed — this matches the documented contract.
+- Corrected the `list_node_types` tool description, which referenced a stale node-type count.
+
+## 2026-06-17 — Phase 1 GA
+
+**First public release of the FluxPrompt MCP server.**
+
+### New tools
+- **`list_agents`** — returns a paginated list of agents in your workspace (server-side pagination, default 20, max 200).
+- **`get_agent`** — fetches the full node and edge structure of a single agent. Supports `includeNodes: false` for a lightweight metadata-only response.
+- **`list_node_types`** — returns the complete catalogue of FluxPrompt node types with their input and output schemas.
+
+### Authentication
+- **Dual auth model:** OAuth 2.0 (PKCE + DCR) for Claude Desktop and Claude.ai; static service tokens (`mcp_…`) for CLI tools, n8n, Cursor, Codex, and OpenCode.
+- Service tokens are created and managed in [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens).
+- OAuth clients are registered automatically by your AI host via Dynamic Client Registration.
+
+### Protection
+- Per-token rate limiting: 60 requests/minute, 5 000 requests/day.
+- Circuit breaker: opens after sustained errors from a single token, with automatic cooldown.
+- Kill switch: instant service disable without redeployment.
+- Full audit log on every request (Datadog).
+
+### Supported clients
+Claude Desktop · Claude.ai · Cursor · Codex CLI · OpenCode · n8n · Any MCP-compatible client via static token.

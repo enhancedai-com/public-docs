@@ -1,0 +1,83 @@
+---
+title: FluxPrompt Help Center
+description: Documentation for the FluxPrompt visual AI workflow builder — nodes, agents, FluxBots, integrations, and the public API.
+template: splash
+hero:
+  tagline: Build, run, and ship AI workflows with a visual flow builder.
+  actions:
+    - text: Get started
+      link: /agents/intro-to-fluxprompt/
+      icon: right-arrow
+      variant: primary
+    - text: API reference
+      link: /api-reference/fluxprompt-api/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Start here
+
+<CardGrid>
+	<LinkCard
+		title="Intro to FluxPrompt"
+		description="Flows, nodes, and the shortest path from an empty canvas to a working agent."
+		href="/agents/intro-to-fluxprompt/"
+	/>
+	<LinkCard
+		title="Dashboard"
+		description="How the dashboard is laid out, and what each surface is for."
+		href="/onboarding/dashboard/"
+	/>
+	<LinkCard
+		title="FluxPrompt tour"
+		description="A guided walk through every UI control in the order you'll meet them."
+		href="/onboarding/fluxprompt-tour/"
+	/>
+</CardGrid>
+
+## Browse by topic
+
+<CardGrid>
+	<LinkCard
+		title="Nodes"
+		description="The building blocks of a flow: text, visual, audio, data, web, functions, and external calls."
+		href="/nodes/"
+	/>
+	<LinkCard
+		title="Agents"
+		description="Patterns and how-tos for building production-grade agents."
+		href="/agents/intro-to-fluxprompt/"
+	/>
+	<LinkCard
+		title="FluxBots"
+		description="AI chat interfaces backed by any FluxPrompt agent."
+		href="/fluxbots/custom-ai-chat-creation/"
+	/>
+	<LinkCard
+		title="Templates"
+		description="Prebuilt flows you can clone and adapt."
+		href="/templates/facebook-post-writer/"
+	/>
+	<LinkCard
+		title="Integrations"
+		description="Connect FluxPrompt to Pipedream, ClickUp, Asana, Zendesk, and more."
+		href="/integrations/pipedream-api/"
+	/>
+	<LinkCard
+		title="API reference"
+		description="Call any agent from your own code via REST, webhook, or email."
+		href="/api-reference/fluxprompt-api/"
+	/>
+	<LinkCard
+		title="Settings"
+		description="Profile, AI configurations, billing, pricing, and organization management."
+		href="/settings/profile/"
+	/>
+	<LinkCard
+		title="Privacy"
+		description="What leaves FluxPrompt when a flow runs, and how to limit exposure."
+		href="/privacy/how-fluxprompt-handles-your-data/"
+	/>
+</CardGrid>

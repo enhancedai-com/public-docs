@@ -1,0 +1,36 @@
+---
+title: API Configuration
+description: "Save reusable API endpoints and credentials so flows can call them without repeating the setup."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">
+**API Configuration is a workspace feature, not a standalone node.** It lives next to Settings and lets you save a named connection — URL, auth, headers — that any [API Caller](/nodes/external/api-caller/) in your workspace can reference by name. This page covers the feature; for the node that actually makes the request, see API Caller.
+</Aside>
+
+## When to use it
+
+Use API Configuration whenever the same external service is called from more than one flow, or when the credentials should rotate without editing every flow that uses them. One saved configuration becomes a reference — flows don't hold the secret.
+
+## What a configuration holds
+
+- **Name** — the identifier flows reference.
+- **Base URL** — the endpoint prefix.
+- **Authentication** — Basic Auth (`Username` / `Password`) or token via `Authorization` header.
+- **Default headers** — JSON object applied to every request.
+- **Default query parameters** — appended to every URL unless overridden by the calling node.
+
+## Using a configuration in a flow
+
+In an [API Caller](/nodes/external/api-caller/) node, pick the saved configuration from the connection dropdown instead of typing the URL and credentials directly. The node fills in whatever the configuration defines; override any field inline if a specific flow needs a different value (e.g. a different path on the same host).
+
+## Rotating credentials
+
+Edit the configuration once; every flow that references it starts using the new value on its next run. No flow-by-flow updates needed.
+
+## Related
+
+- [API Caller](/nodes/external/api-caller/) — the node that makes the request.
+- [FluxPrompt API reference](/api-reference/fluxprompt-api/) — call FluxPrompt from your own code.
+- [API integration with Pipedream](/integrations/pipedream-api/) — chain FluxPrompt with Pipedream workflows.

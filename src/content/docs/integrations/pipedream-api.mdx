@@ -1,0 +1,76 @@
+---
+title: API integration with Pipedream
+description: ""
+---
+
+## FluxPrompt API
+
+[https://api.fluxprompt.ai/flux-documentation#/Flux/FluxController_api](https://api.fluxprompt.ai/flux-documentation#/Flux/FluxController_api)
+
+**API Endpoint:** [https://api.fluxprompt.ai/flux/api-v2](https://api.fluxprompt.ai/flux/api-v2)
+
+**Parameters**
+
+**Name:** agentId
+
+**Value:** Current AgentId
+
+**Pipedream Example**
+
+[![image](https://downloads.intercomcdn.com/i/o/996531412/5c61ccaab49370adb446f869/Untitled.png)](https://downloads.intercomcdn.com/i/o/996531412/5c61ccaab49370adb446f869/Untitled.png)
+
+**FluxPrompt AgentId Example**
+
+[![image](https://downloads.intercomcdn.com/i/o/1034035306/62c500bf9c6c6e75c8fa21a1/Flow+Global+Node.png)](https://downloads.intercomcdn.com/i/o/1034035306/62c500bf9c6c6e75c8fa21a1/Flow+Global+Node.png)
+
+**Headers**
+
+**Name:** api-key
+
+**Value:** My API Key
+
+**Pipedream Example**
+
+[![image](https://downloads.intercomcdn.com/i/o/996531965/7db18b3cc38ae8ab316e0c3f/Untitled+%282%29.png)](https://downloads.intercomcdn.com/i/o/996531965/7db18b3cc38ae8ab316e0c3f/Untitled+%282%29.png)
+
+**FluxPrompt API Key Location**
+
+[![image](https://downloads.intercomcdn.com/i/o/996532271/2602588f55d0a11d856346ec/Untitled+%283%29.png)](https://downloads.intercomcdn.com/i/o/996532271/2602588f55d0a11d856346ec/Untitled+%283%29.png)
+
+**Request body:** application/json
+
+Example Value | Schema
+
+```
+{ "inputText": "string", "variableInputs": [ { "inputId": "string", "inputText": "string" } ] }
+```
+
+**FluxPrompt Input Node Example**
+
+[![image](https://downloads.intercomcdn.com/i/o/1034034715/43bc9b07c54cfdb148936074/API+Input.png)](https://downloads.intercomcdn.com/i/o/1034034715/43bc9b07c54cfdb148936074/API+Input.png)
+
+**API Config**
+
+[![image](https://downloads.intercomcdn.com/i/o/996533148/7723bdb3beaab3d58dcf686d/Untitled+%285%29.png)](https://downloads.intercomcdn.com/i/o/996533148/7723bdb3beaab3d58dcf686d/Untitled+%285%29.png)
+
+[![image](https://downloads.intercomcdn.com/i/o/1034034568/b63691a0a2f363a1ee5f6e27/API+Config.png)](https://downloads.intercomcdn.com/i/o/1034034568/b63691a0a2f363a1ee5f6e27/API+Config.png)
+
+**FluxPrompt JSON Example**
+
+"variableInputs": [ \{ "inputId":"varInputNode_1698338951118_0.4145", "inputText":"Example 1 Text For Input " \} ]
+
+**Responses**
+
+Example Value | Schema
+
+---
+
+Related Articles
+
+- [API Caller](https://help.enhanced.ai/en/articles/9092327-api-caller)
+- [API Configuration](https://help.enhanced.ai/en/articles/9253218-api-configuration)
+- [Agent Global Node](https://help.enhanced.ai/en/articles/11657361-agent-global-node)
+- [FluxBots: Custom AI Chat Creation Guide](https://help.enhanced.ai/en/articles/11707465-fluxbots-custom-ai-chat-creation-guide)
+- [FluxPrompt API Reference](https://help.enhanced.ai/en/articles/14039725-fluxprompt-api-reference)
+
+---

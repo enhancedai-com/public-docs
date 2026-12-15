@@ -1,0 +1,46 @@
+---
+title: Intro to FluxPrompt
+description: "What a flow is, how its nodes connect, and the shortest path from an empty canvas to a working agent."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+FluxPrompt is a visual flow builder for AI workflows. You compose an **agent** by dropping **nodes** on a canvas and connecting them; the connections decide the order of execution and how data moves between steps.
+
+## Core concepts
+
+- **Flow** — a canvas that holds a connected set of nodes and runs them in order. A flow is the agent.
+- **Node** — a single step. Nodes generate text or images, call APIs, read memory, run custom code, and so on.
+- **Global Node** — the starting point of every flow. It carries flow-level settings (API trigger, schedule, model defaults) and is automatically wired to the first content node.
+- **Connectors** — the lines between nodes. Two kinds:
+  - **Workflow (solid)** — execution order. "Run B after A."
+  - **Data (dotted)** — carry a node's output into another node's input.
+
+See [Agent Global Node](/agents/agent-global-node/) for the Global Node contract.
+
+## Creating your first flow
+
+1. Open the dashboard and click **New Flow** — from a folder, a Space, or the top bar.
+2. Give the flow a name and choose where it lives (folder or Large Memory space).
+3. The canvas opens with a Global Node already connected to a Text Generator.
+4. Drag more nodes from the left toolbar, connect them, and click **Run**.
+
+<Aside type="tip">
+Every flow starts with one AI node connected to the Global. Delete it only when you know you want a non-AI entry point.
+</Aside>
+
+## Connecting nodes
+
+To connect two nodes, click a node's output handle and drag to another node's input handle. Workflow handles sit on the sides; data handles are typed and named (text, image, number, object).
+
+- One output can fan out to many inputs.
+- One input can accept many outputs; they're concatenated or merged depending on the node type.
+- To disconnect, double-click the line near the input, or click the trash icon on the input preview.
+
+## Where to go next
+
+- **Build content** — [AI Text Generator](/nodes/text/ai-text-generator/), [AI Image Generator](/nodes/visual/ai-image-generator/)
+- **Read and write data** — [Pull Data](/nodes/data/pull-data/), [Push Data](/nodes/data/push-data/), [SQL Database](/nodes/data/sql-database/)
+- **Call external services** — [API Caller](/nodes/external/api-caller/), [API Configuration](/nodes/external/api-configuration/)
+- **Chain agents** — [Agent Caller](/nodes/external/agent-caller/), [Agent Creator](/nodes/external/agent-creator/)
+- **Expose a flow as a URL** — [FluxPrompt API Reference](/api-reference/fluxprompt-api/)

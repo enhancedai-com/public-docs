@@ -1,0 +1,65 @@
+---
+title: Scripting
+description: "Run JavaScript or Python inside a flow, with variables wired from other nodes."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Scripting** node runs custom code — JavaScript or Python — as a step in your flow. It accepts named variables from other nodes, executes your code, and emits two outputs: a main return value and the console log.
+
+## When to use it
+
+Reach for Scripting when a step needs behavior the standard nodes don't cover: data reshaping, math, regex, custom formatting, or chained conditionals that would be awkward with [Decision Paths](/nodes/functions/decision-paths/).
+
+## Configuration
+
+### Language
+
+Pick JavaScript or Python in the language dropdown. The choice determines the runtime and the standard library available to your code.
+
+- **JavaScript** — modern ES, native JSON, `async`/`await`.
+- **Python** — the standard library, `json`, `re`, `math`, string tooling.
+
+### Code editor
+
+Write your script in the editor. Syntax highlighting and basic validation are built in. The editor is multi-line and supports functions, loops, and conditions.
+
+### Variables
+
+Expand **Variables** to declare names available inside the script.
+
+- **Name** — the identifier you'll reference in code.
+- **Value** — a literal, or a connection from another node's output.
+- `+` / trash — add or remove a row.
+
+A variable connected to another node updates on every run with the node's current output.
+
+## Outputs
+
+The node emits two outputs:
+
+- **Result** — whatever the script returns (the last expression in JavaScript, the `return` of the `main` function in Python).
+- **Console Log** — everything written via `console.log` (JS) or `print` (Python), plus any runtime errors.
+
+Downstream nodes can subscribe to either.
+
+<Aside type="tip">
+Use **Console Log** while building to inspect intermediate values; wire **Result** into the next node once you're satisfied.
+</Aside>
+
+## Example patterns
+
+- **Reshape JSON** — read a variable connected to an [API Caller](/nodes/external/api-caller/) and return the trimmed object.
+- **Classify text** — run a regex over a variable connected to a Text Generator and return `"spam" | "lead" | "other"`.
+- **Compute a metric** — accept several numeric variables and return the aggregate for a downstream node.
+
+## Limits to know
+
+- Each run has a bounded execution time; keep algorithms linear in input size.
+- Network calls from inside the script aren't the right place — use [API Caller](/nodes/external/api-caller/) and pass the result as a variable.
+
+## Related
+
+- [Functions](/nodes/functions/functions/) — simpler math and string helpers without writing code.
+- [Decision Paths](/nodes/functions/decision-paths/) — branching on a value without scripting.
+- [Agent Caller](/nodes/external/agent-caller/) — delegate a sub-task to another flow.

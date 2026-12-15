@@ -1,0 +1,28 @@
+---
+title: Media Box
+description: "Display a list of media assets — image, video, or audio — with the type auto-detected per URL."
+---
+
+The **Media Box** node renders a list of media assets on the canvas. Each URL you supply is displayed in a viewer appropriate for its type: images inline, video and audio with native players.
+
+## When to use it
+
+Place a Media Box at the end of a flow — or alongside a downstream nodes list — when you want to **show** the result of a generator or a file fetch. It's the simplest way to preview the output of an [AI Image Generator](/nodes/visual/ai-image-generator/), [AI Video Generator](/nodes/visual/ai-video-generator/), or an [API Caller](/nodes/external/api-caller/) that returns a media URL.
+
+## Configuration
+
+| Field | Required | Description |
+|---|---|---|
+| `urls` | yes | URLs of the media assets to display. Image, video, and audio are auto-detected from the URL — there is no separate type field. |
+| `activeTab` | — | Which tab/view is currently active in the UI. |
+
+## Output
+
+The node is a display sink; it does not emit a downstream output. Its job is to render for the user.
+
+## Related
+
+- [AI Image Generator](/nodes/visual/ai-image-generator/) — common upstream for an image URL.
+- [AI Video Generator](/nodes/visual/ai-video-generator/) — common upstream for a video URL.
+- [AI Voice Generator](/nodes/audio/ai-voice-generator/) — common upstream for an audio URL.
+- [Output Controller](/nodes/text/display-box/) — the text/value equivalent for non-media results.

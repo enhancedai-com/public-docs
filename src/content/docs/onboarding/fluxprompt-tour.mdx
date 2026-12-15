@@ -1,0 +1,69 @@
+---
+title: FluxPrompt Tour
+description: "A guided walk through the controls on every screen, in the order you'll encounter them."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This tour covers each UI area of FluxPrompt in the order they're laid out, so you know where to look when you need something. It assumes you've just logged in.
+
+## Top-left: profile and theme
+
+Your avatar sits in the top-left. Clicking it opens a menu with:
+
+- **Theme toggle** — switch between dark and light.
+- **Log out**.
+
+Next to the avatar is a button that collapses the left navigation panel. Click it again to bring it back.
+
+## Settings
+
+Below the nav toggle sits **Settings**, grouping:
+
+- [Profile](/settings/profile/)
+- [Billing](/settings/billing/)
+- [AI Configurations](/settings/ai-configurations/)
+
+### AI Configurations
+
+Opens the list of model providers (Google, Llama, Perplexity, Anthropic, OpenAI, …). Click **Create New** to save a custom model preset — provider, model name, temperature, system message. After you save it, every new AI node you drag onto a canvas uses that preset by default.
+
+## Folders and agents
+
+Everything below Settings is your workspace content.
+
+- **New folder** — the `+` next to your folder list.
+- **New agent** — hover over a folder, click the `+` that appears.
+- **Folder menu** — the three-dot icon on a folder: rename, delete.
+- **Agent menu** — the three-dot icon on an agent: rename, share, open in new tab, duplicate, delete.
+- **Reorder** — drag an agent to a new folder or position.
+
+## Canvas controls (bottom)
+
+The bottom bar on the canvas carries view controls:
+
+- **Zoom** — `+` and `-` buttons, or mouse wheel.
+- **Fit to view** — the four-corners icon. Centers the whole flow in the viewport.
+- **Lock** — the padlock icon. Locks all nodes in place so they can't be moved by accident.
+- **Background** — color and gradient options.
+
+## Right side: chat
+
+The right panel is a chat with FluxPrompt's AI assistant. Use it to ask about features, nodes, or prompt-writing — without leaving the canvas.
+
+## The canvas and toolbar
+
+The main workspace is the **canvas**. The left toolbar groups nodes by category (Text, Visual, Audio, Data, Web, External, Functions). Click a category to open its drawer, then drag the node you want onto the canvas. Click the category again to close the drawer.
+
+## Saving
+
+The flow title shows at the top. Save using the button nearby.
+
+<Aside type="note">
+Autosave is rolling out and will replace manual saves in a future release.
+</Aside>
+
+## Related
+
+- [Intro to FluxPrompt](/agents/intro-to-fluxprompt/) — the mental model for flows and nodes.
+- [Node toolbar](/agents/node-toolbar/) — deeper reference for the left-side node categories.

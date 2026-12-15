@@ -1,0 +1,292 @@
+---
+title: FluxPrompt API reference
+description: "Invoke any agent by REST, webhook, or email — including file uploads, OCR, and memory-pod operations."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Every FluxPrompt agent is reachable from your own code. This page covers authentication, the three invocation surfaces (REST, webhook, email), the request body contract, and the Memory Pod management endpoints.
+
+## Authentication
+
+Every request requires your API key in a header. Generate the key in **Settings → API Keys**.
+
+| Header | Value |
+| --- | --- |
+| `api-key` | your API key |
+
+<Aside type="caution">
+Never ship the API key in client-side code or commit it to a public repo. Rotate it immediately if it is exposed.
+</Aside>
+
+## Endpoint and input IDs
+
+Each agent has a unique endpoint URL, email address, and set of input node IDs. Open the agent's **Flow Global Node** to copy:
+
+- The full endpoint URL (contains the `flowId`).
+- The `inputId` for every Data Input node in the flow.
+- A pre-filled example request body.
+
+<Aside type="caution">
+`inputId` values are specific to a flow and cannot be reused across agents.
+</Aside>
+
+## Sessions and memory
+
+The `sessionId` query parameter scopes memory to a user, tenant, or conversation. Two calls made with the same `sessionId` share the same memory thread.
+
+### When to use it
+
+| Scenario | `sessionId` |
+| --- | --- |
+| Chatbot serving multiple users | Required — one unique id per user |
+| Multi-tenant application | Required — one unique id per client/tenant |
+| Maintaining a conversation history | Required — stable id per conversation |
+| Single-user or one-shot extraction | Optional |
+
+### Setting it
+
+Append `sessionId` to the query string on every call where continuity matters:
+
+```
+POST https://api.fluxprompt.ai/flux/api-v2?flowId={flowId}&sessionId={sessionId}
+```
+
+Patterns:
+
+```
+# Static session (named client)
+?flowId=a176fb62-...&sessionId=RestaurantOct
+
+# Per-user dynamic session
+?flowId=a176fb62-...&sessionId=${userId}
+
+# Per-conversation session
+?flowId=a176fb62-...&sessionId=${conversationId}
+```
+
+### Rules
+
+- `sessionId` is **case-sensitive**: `User_123` and `user_123` are different sessions.
+- Sessions persist across calls; memory accumulates until you use a new `sessionId`.
+- There is no hard cap on sessions per agent.
+- To reset a session, start using a new `sessionId`.
+
+<Aside type="tip">
+For chat UIs, generate a `sessionId` at the start of a conversation and store it client-side until the user closes the thread.
+</Aside>
+
+## REST
+
+`POST https://api.fluxprompt.ai/flux/api-v2`
+
+### Query parameters
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `flowId` | string | yes | The agent's flow id. Found in the Flow Global Node. |
+| `sessionId` | string | no | Memory scoping — see [Sessions and memory](#sessions-and-memory). |
+
+### Headers
+
+| Header | Value |
+| --- | --- |
+| `api-key` | `sk-flux-xxxxxxxxxxxxxxxx` |
+| `Content-Type` | `application/json` |
+
+### Example
+
+```bash
+curl -X POST \
+  "https://api.fluxprompt.ai/flux/api-v2?flowId=a176fb62-dc8c-485c-bf25-9bf9139a5c1a&sessionId=MySession_Oct" \
+  -H "api-key: sk-flux-xxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "variableInputs": [
+      {
+        "inputId": "varInputNode_1769719132696_0.4717",
+        "inputText": "Summarise the key points from this document."
+      }
+    ]
+  }'
+```
+
+## Webhook
+
+`POST https://api.fluxprompt.ai/flux/api-v2-webhook`
+
+Same query parameters, headers, and body as the REST endpoint. Returns `200 OK` on receipt; the agent runs asynchronously.
+
+## Email
+
+Send an email to the agent's generated address. No API key required — authentication is handled through the unique address.
+
+- The address is shown in the **Flow Global Node** settings.
+- Each agent has a unique, immutable address.
+- The email **subject** populates the first input node.
+- The email **body** populates the input node content.
+
+## Request body
+
+All REST and webhook calls use a single-field JSON body: `variableInputs` — an array of objects, one per Data Input node you want to populate.
+
+Minimal shape:
+
+```json
+{
+  "variableInputs": [
+    {
+      "inputId": "varInputNode_1769719132696_0.4717",
+      "inputText": "Your text content here."
+    }
+  ]
+}
+```
+
+<Aside type="tip">
+Include multiple objects in `variableInputs` to feed several input nodes in one call. Every `inputId` comes from the Flow Global Node.
+</Aside>
+
+### Fields of `variableInputs[]`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `inputId` | string | yes | Target Data Input node id. Copy from the Flow Global Node. |
+| `inputText` | string | yes | Primary text content for that input node. |
+| `links` | array | no | URLs for the agent to fetch. Use **either** `links` or `files`, not both. |
+| `files` | array | no | Base64-encoded file content. Use **either** `files` or `links`, not both. Requires `isExtraction`. |
+| `isExtraction` | boolean | yes when `files` is set | Must be `true` when passing files. |
+| `typeOCR` | string | no | OCR engine for attached files. Defaults to `mistral_ocr`. See [OCR options](#ocr-options). |
+
+### `links[]`
+
+URLs the agent fetches and processes.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | string | Descriptive label (e.g. "Source article"). |
+| `url` | string | Fully qualified URL including protocol. |
+
+```json
+{
+  "inputId": "varInputNode_1769719132696_0.4717",
+  "inputText": "Summarise this page.",
+  "links": [{ "name": "Product page", "url": "https://example.com/product" }]
+}
+```
+
+### `files[]`
+
+Base64-encoded files passed inline. `isExtraction: true` is required.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | string | File name including extension (`invoice.pdf`, `photo.jpg`). |
+| `base64` | string | File content encoded as Base64. |
+
+```json
+{
+  "inputId": "varInputNode_1769719132696_0.4717",
+  "inputText": "Extract line items from this invoice.",
+  "isExtraction": true,
+  "typeOCR": "google_ocr_form_parse",
+  "files": [{ "name": "invoice.pdf", "base64": "JVBERi0xLjQKJc..." }]
+}
+```
+
+### OCR options
+
+Only applies when `files` is used.
+
+| Value | Description |
+| --- | --- |
+| `mistral_ocr` | Default. Fast, high-quality OCR. Best for standard PDFs and printed text. |
+| `mistral_vision` | Vision model. Better for complex layouts or mixed image/text. |
+| `google_ocr` | Google Cloud Vision. Strong multilingual and handwriting support. |
+| `google_ocr_form_parse` | Google Document AI form parser. Best for invoices, receipts, structured forms. |
+
+## Memory Pods
+
+Manage document-based memory that agents can retrieve from. Pod IDs are shown in your FluxPrompt settings.
+
+### List pods
+
+`GET /flux/memory-pods/get`
+
+Returns every memory pod available to your account.
+
+### Add a document
+
+`POST /flux/memory-pods/{podId}/add-document`
+
+| Parameter | Location | Description |
+| --- | --- | --- |
+| `podId` | path | The memory pod id. |
+
+### Replace a document
+
+`PUT /flux/memory-pods/{podId}/replace-document`
+
+| Parameter | Location | Description |
+| --- | --- | --- |
+| `podId` | path | The memory pod id. |
+
+Body:
+
+```json
+{
+  "newFileUrl": "string",
+  "oldFileName": "string",
+  "newFileName": "string"
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `newFileUrl` | URL of the replacement file. |
+| `oldFileName` | Current file name in the pod. |
+| `newFileName` | File name to give the replacement. |
+
+### Delete a document
+
+`DELETE /flux/memory-pods/{podId}/delete-document`
+
+| Parameter | Location | Description |
+| --- | --- | --- |
+| `podId` | path | The memory pod id. |
+
+## Full example
+
+Two input nodes, one with a file, one with text:
+
+```json
+{
+  "variableInputs": [
+    {
+      "inputId": "varInputNode_1769719132696_0.4717",
+      "inputText": "Extract all line items from the attached invoice.",
+      "isExtraction": true,
+      "typeOCR": "google_ocr_form_parse",
+      "files": [{ "name": "invoice.pdf", "base64": "JVBERi0xLjQKJc..." }]
+    },
+    {
+      "inputId": "varInputNode_1769719379599_0.0454",
+      "inputText": "Vendor: Acme Corp. PO Number: 8821."
+    }
+  ]
+}
+```
+
+```
+POST https://api.fluxprompt.ai/flux/api-v2?flowId=a176fb62-dc8c-485c-bf25-9bf9139a5c1a&sessionId=MySession_Oct
+```
+
+<Aside type="note">
+The `inputId` values above come from a staging flow. Your own flow has different IDs — copy them from the Flow Global Node.
+</Aside>
+
+## Related
+
+- [API Caller](/nodes/external/api-caller/) — call this API from one flow against another.
+- [API integration with Pipedream](/integrations/pipedream-api/) — chain FluxPrompt with Pipedream workflows.
+- [Agent Global Node](/agents/agent-global-node/) — where `flowId` and `inputId` values live.

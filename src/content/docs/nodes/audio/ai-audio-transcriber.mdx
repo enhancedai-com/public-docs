@@ -1,0 +1,234 @@
+---
+title: AI Audio Transcriber
+description: ""
+---
+
+## Overview
+
+The AI Audio Transcriber node provides powerful speech-to-text capabilities using state-of-the-art AI models. With support for multiple media sources, various AI transcription services, and flexible output options, this node enables seamless audio content processing within your agents.
+
+## Token Tracking
+
+The node displays "Tokens used: 0" at the top, providing real-time monitoring of your AI transcription service usage:
+
+- **Resource Transparency** — Track consumption of AI service tokens or credits
+- **Cost Management** — Monitor usage to optimize transcription costs
+- **Service Limits** — Stay within allocated usage quotas
+- **Budget Control** — Understand the resource impact of transcription operations
+
+## Media File Source Selection
+
+The node provides flexible input options through toggle buttons:
+
+## Audio File Option
+
+- **Direct Audio Upload** — Upload audio files directly from your device
+- **Supported Formats** — Compatible with common audio formats (MP3, WAV, M4A, etc.)
+- **File Size Management** — Handles various file sizes within service limits
+- **Quality Processing** — Maintains audio quality for optimal transcription accuracy
+
+## YouTube Video Option
+
+- **YouTube Integration** — Direct transcription from YouTube videos
+- **URL-based Processing** — Simply provide the YouTube video URL
+- **Audio Extraction** — Automatically extracts audio from video content
+- **Public Content Access** — Works with publicly accessible YouTube videos
+
+## Audio Recording Interface
+
+When using the Audio File option, the node provides a comprehensive upload interface:
+
+## File Upload Area
+
+- **Drag-and-Drop Zone** — Large upload area with "Connect or Upload Audio" prompt
+- **File Browser Integration** — Click to browse and select audio files
+- **Visual Feedback** — Clear indication of upload status and file selection
+- **URL Input Support** — Option to provide direct URLs to audio files (as shown with the example URL field)
+
+## URL Input Field
+
+- **Direct URL Entry** — Input field for audio file URLs
+- **Remote File Access** — Process audio files hosted on external servers
+- **Example Format** — Shows placeholder URL structure for reference
+- **Dynamic Input** — Can connect to outputs from other workflow nodes
+
+## YouTube URL Processing
+
+When the YouTube Video option is selected:
+
+## URL Input Field
+
+- **YouTube URL Entry** — Dedicated field for YouTube video URLs
+- **URL Validation** — Ensures proper YouTube URL format
+- **Video Accessibility** — Processes publicly available YouTube content
+- **Automatic Audio Extraction** — Handles video-to-audio conversion internally
+
+## YouTube-Specific Settings
+
+The node includes specialized YouTube processing options:
+
+- **YouTube Transcriber Service** — Dedicated transcription service optimized for YouTube content
+- **Content Type Options** — Different output formats specific to YouTube videos
+- **Metadata Integration** — Option to include video metadata with transcription
+
+## Transcription Service Providers
+
+The node offers multiple AI transcription services through a dropdown menu:
+
+## OpenAI (Default)
+
+- **Whisper Technology** — Powered by OpenAI's advanced Whisper models
+- **High Accuracy** — Industry-leading transcription accuracy
+- **Multi-language Support** — Extensive language detection and transcription
+- **Robust Processing** — Handles various audio qualities and conditions
+
+## Gemini
+
+- **Google's AI Technology** — Advanced transcription capabilities from Google
+- **Integration Benefits** — Seamless integration with Google services
+- **Performance Optimization** — Optimized for speed and accuracy
+- **Language Variety** — Broad language support and dialect recognition
+
+## Groq Models
+
+The node provides multiple Groq-powered options for specialized use cases:
+
+**Groq (Whisper Large V3)**
+
+- **Latest Whisper Model** — Most recent version of OpenAI's Whisper technology
+- **Enhanced Accuracy** — Improved transcription quality over previous versions
+- **Speed Optimization** — Faster processing times with maintained accuracy
+
+**Groq (Whisper Large V3 Turbo)**
+
+- **Speed-Optimized** — Fastest transcription processing available
+- **Turbo Performance** — Reduced processing time for time-sensitive applications
+- **Maintained Quality** — High accuracy despite faster processing
+
+**Groq (Whisper Large V3 Hugging Face)**
+
+- **Open Source Integration** — Leverages Hugging Face's model implementations
+- **Community Benefits** — Access to community-optimized models
+- **Flexibility** — Enhanced customization options for specific use cases
+
+## YouTube Content Types
+
+For YouTube video processing, the node offers specialized output formats:
+
+## Transcript Option
+
+- **Pure Text Output** — Clean transcription text without additional metadata
+- **Readable Format** — Properly formatted text suitable for reading and analysis
+- **Time-Independent** — Focus on content rather than timing information
+
+## Transcript + Meta Data Option
+
+- **Enhanced Output** — Transcription combined with video metadata
+- **Timestamp Information** — Includes timing data for each transcribed segment
+- **Video Details** — Additional information about the source video
+- **Comprehensive Analysis** — Complete package for detailed content analysis
+
+## Standard Output Features
+
+- **Formatted Text** — Clean, readable transcription output
+- **Accuracy Indicators** — Confidence scores where available
+- **Language Detection** — Automatic identification of spoken language
+- **Speaker Separation** — Speaker identification in multi-speaker audio (where supported)
+
+## Run Prompt Button
+
+The "Run Prompt" button initiates the transcription process:
+
+- **AI Processing** — Triggers the selected AI model to process your audio
+- **Real-time Status** — Provides feedback during processing
+- **Error Handling** — Clear error messages for troubleshooting
+- **Progress Tracking** — Shows processing status for longer audio files
+
+## Processing Capabilities
+
+- **File Size Handling** — Processes various audio file sizes efficiently
+- **Quality Adaptation** — Adapts to different audio quality levels
+- **Background Noise** — Handles audio with background noise and interference
+- **Multiple Languages** — Automatic language detection and transcription
+
+## Audio Quality Optimization
+
+- **Clear Recording** — Use high-quality audio recordings when possible
+- **Noise Reduction** — Minimize background noise for better accuracy
+- **Proper Levels** — Ensure appropriate audio volume levels
+- **Format Selection** — Use lossless or high-quality compressed formats
+
+## Model Selection Guidelines
+
+- **Standard Use** — OpenAI for general, high-accuracy transcription needs
+- **Speed Priority** — Groq Turbo models for time-sensitive applications
+- **Specialized Content** — Different models may excel with specific content types
+- **Cost Consideration** — Balance accuracy needs with token consumption
+
+## YouTube Processing Tips
+
+- **Public Videos** — Ensure YouTube videos are publicly accessible
+- **Audio Quality** — Consider the original audio quality of YouTube videos
+- **Content Length** — Be mindful of processing time for longer videos
+- **Output Format** — Choose appropriate output format based on intended use
+
+## Use Cases
+
+The AI Audio Transcriber node excels in various scenarios:
+
+- **Meeting Transcription** — Convert recorded meetings and calls to text
+- **Content Creation** — Transcribe video content for blog posts and articles
+- **Accessibility** — Create text versions of audio content for accessibility
+- **Research Analysis** — Process interview recordings and research audio
+- **Educational Content** — Transcribe lectures and educational videos
+- **Podcast Processing** — Convert podcast episodes to searchable text
+- **Media Monitoring** — Analyze spoken content from various media sources
+
+## File Format Support
+
+- **Audio Formats** — MP3, WAV, M4A, FLAC, and other common formats
+- **Video Sources** — YouTube videos with audio extraction
+- **Quality Requirements** — Optimized for various quality levels
+- **Size Limitations** — Aware of service-specific file size limits
+
+## Language Support
+
+- **Multi-language** — Automatic detection of spoken language
+- **Dialect Recognition** — Support for various language dialects
+- **Mixed Language** — Handling of content with multiple languages
+- **Accuracy Variation** — Performance may vary by language and accent
+
+## Privacy and Security
+
+- **Data Handling** — Understand how different AI services handle your audio data
+- **Temporary Processing** — Most services process audio temporarily without permanent storage
+- **Sensitive Content** — Consider privacy implications for confidential audio
+- **Service Policies** — Review terms of service for each AI provider
+
+## Common Issues
+
+- **File Format Errors** — Ensure audio files are in supported formats
+- **URL Access** — Verify YouTube URLs are accessible and public
+- **Quality Issues** — Poor audio quality may result in lower transcription accuracy
+- **Service Limits** — Check token availability and service quotas
+
+## Optimization Strategies
+
+- **Model Testing** — Test different AI models to find the best fit for your content
+- **Audio Preprocessing** — Clean up audio files before transcription when possible
+- **Batch Processing** — Process multiple files efficiently using agent automation
+- **Quality Validation** — Review transcription accuracy and adjust models as needed
+
+The AI Audio Transcriber node provides professional-grade speech-to-text capabilities, enabling efficient conversion of audio content to searchable, analyzable text format for a wide range of applications.
+
+---
+
+Related Articles
+
+- [Ai Text Generator](https://help.enhanced.ai/en/articles/9067270-ai-text-generator)
+- [Ai Voice Generator](https://help.enhanced.ai/en/articles/9072797-ai-voice-generator)
+- [Ai Music Generator](https://help.enhanced.ai/en/articles/9095784-ai-music-generator)
+- [Ai Text Summarizer](https://help.enhanced.ai/en/articles/9236924-ai-text-summarizer)
+- [How to Use Ai Voice Generator](https://help.enhanced.ai/en/articles/9912601-how-to-use-ai-voice-generator)
+
+---

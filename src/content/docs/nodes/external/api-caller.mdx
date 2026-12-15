@@ -1,0 +1,69 @@
+---
+title: API Caller
+description: "Make an HTTP request to any external service from a flow and pass the response downstream."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **API Caller** node issues one HTTP request to a URL you configure, then exposes the response as an output you can wire into any other node.
+
+## When to use it
+
+Reach for API Caller whenever a flow needs data from — or needs to send data to — a service that FluxPrompt does not already wrap in a dedicated node. For a saved, reusable connection (shared URL and auth across many flows) use [API Configuration](/nodes/external/api-configuration/) instead.
+
+## Configuration
+
+### URL
+
+The full endpoint, e.g. `https://api.example.com/v1/items`. The field accepts a connection from another node so the URL can be built dynamically.
+
+### Method
+
+- **GET** — read
+- **POST** — create
+- **PUT** — replace
+- **PATCH** — partially update
+- **DELETE** — remove
+
+### Headers (JSON)
+
+Expand the section and enter headers as a JSON object. The **Beautify** button formats the JSON. Common headers:
+
+- `Content-Type` — the format of your body
+- `Authorization` — e.g. `Bearer <token>` for token-based auth
+- `Accept` — the response format you want
+
+### Request body
+
+For `POST`, `PUT`, and `PATCH`, expand **JSON Request Body** and enter the payload. It accepts a connection from another node, so you can build the body with a [Scripting](/nodes/functions/scripting/) node or an AI generator output.
+
+### Query parameters
+
+Expand **Query Params** to add `key` / `value` rows. Each row is appended to the URL as `?key=value&...`.
+
+### Authentication
+
+- **Basic auth** — fill `Username` and `Password` in the Authentication panel; the node generates the correct `Authorization: Basic ...` header for you.
+- **Token-based** — skip the Authentication panel and set the token in `Headers`, e.g. `{ "Authorization": "Bearer abc123" }`.
+
+<Aside type="caution">
+Do not paste production secrets directly. Save them once in an [API Configuration](/nodes/external/api-configuration/) and reuse that node across flows.
+</Aside>
+
+## Output
+
+The node emits the full response (body and status) as a single output. Common downstream patterns:
+
+- Feed the response into a [Scripting](/nodes/functions/scripting/) node to parse JSON and pick fields.
+- Feed it into a Text Generator for summarization.
+- Store it in [Large Memory](/nodes/data/large-memory/) for retrieval across runs.
+
+## Errors
+
+If the server returns `4xx` / `5xx`, the error body is passed through as the output. Check status with a downstream Scripting node before using the body.
+
+## Related
+
+- [API Configuration](/nodes/external/api-configuration/) — save reusable endpoints and credentials.
+- [API Integration with Pipedream](/integrations/pipedream-api/) — chain FluxPrompt with Pipedream workflows.
+- [SQL Database](/nodes/data/sql-database/) — query a DB directly instead of a REST wrapper.

@@ -1,0 +1,128 @@
+---
+title: File Save
+description: ""
+---
+
+## Overview
+
+The File Save node enables you to save files directly to Google Drive from various sources including URLs, file uploads, or outputs from other agent nodes. This node provides integration with Google Drive for organized file storage and sharing capabilities.
+
+## File Name Section
+
+Set the name for your saved file:
+
+- **Purpose** — Define the filename that will be used when saving to Google Drive
+- **Input Method** — Enter the desired filename in the text field
+- **Connection Point** — Can receive filename data from other agent nodes
+- **Best Practices** — Use descriptive names that include file extensions when appropriate
+
+## File URL Section
+
+Specify the source location of the file:
+
+- **Purpose** — Provide the URL from which to download and save the file
+- **Input Method** — Enter the complete URL in the text field (e.g., [https://example.com](https://example.com/))
+- **Connection Point** — Can receive URL data from other agent nodes
+- **Supported Sources** — Various web-accessible file locations and direct download links
+
+## Multiple File Management
+
+Add additional files to save in batch:
+
+- **Add Files Button** — Click to create additional file entries
+- **File Pairs** — Each additional file requires both a File Name and File URL
+- **Removal Option** — Use the delete icon to remove unwanted file entries
+- **Connection Point** — Each file entry can receive data from separate agent nodes
+
+## Authentication
+
+- **Initial Setup** — Click "Click here to log into Google" to authenticate your Google Drive access
+- **Permission Scope** — Grant necessary permissions for folder access and file upload
+- **Account Management** — Use the same Google account across agent sessions for consistency
+
+## Drive Type Selection
+
+Choose your target Google Drive location:
+
+- **My Drives** — Save to your personal Google Drive storage
+- **Shared Drives** — Save to team or organization shared drives
+- **All** — Access both personal and shared drives simultaneously
+- **Default Setting** — My Drives is typically selected by default
+
+## Folder Navigation
+
+- **Refresh Folders** — Click to update the folder list and see recent changes
+- **Select Google Drive Folder** — Choose the specific destination folder from the dropdown
+- **Folder Hierarchy** — Navigate through nested folders to find the exact save location
+- **New Folders** — Create folders through Google Drive interface if needed
+
+## Save File Button
+
+- **Location** — Top-right corner of the interface
+- **Function** — Initiates the file saving process to Google Drive
+- **Visual Feedback** — Button provides immediate response when clicked
+- **Processing** — Shows upload progress and completion status
+
+## File Organization
+
+- **Naming Conventions** — Use consistent, descriptive filenames with appropriate extensions
+- **Folder Structure** — Organize files into logical folder hierarchies
+- **Version Control** — Include version numbers or dates in filenames when needed
+- **File Types** — Ensure URLs point to downloadable files rather than web pages
+
+## URL Management
+
+- **Direct Links** — Use direct download URLs rather than preview or sharing links
+- **File Accessibility** — Verify URLs are publicly accessible or properly authenticated
+- **Link Validation** — Test URLs before running the agent to ensure they work
+- **Source Reliability** — Use stable, long-term accessible URL sources
+
+## Agent Integration
+
+- **Input Connections** — Connect file names and URLs from other processing nodes
+- **Batch Processing** — Use multiple file entries for efficient bulk operations
+- **Error Handling** — Plan for cases where URLs are inaccessible or Drive quota is exceeded
+- **Automation** — Combine with other nodes for automated file processing and storage
+
+## Google Drive Best Practices
+
+- **Storage Limits** — Monitor Drive storage quota to avoid failed uploads
+- **Permissions** — Ensure proper access rights for shared drive destinations
+- **Folder Organization** — Create clear folder structures before running bulk operations
+- **Backup Strategy** — Consider Drive as part of broader backup and storage strategy
+
+## Agent Connections
+
+- **Upstream Nodes** — File generators, web scrapers, or data processors can feed into File Save
+- **Downstream Usage** — Saved files can trigger notifications or further processing agents
+- **Data Pipeline** — Use as final storage step in content processing pipelines
+- **Quality Control** — Implement validation before saving to ensure file integrity
+
+## Performance Optimization
+
+- **Batch Operations** — Group related files together for efficient processing
+- **File Size Management** — Consider splitting very large files or using compression
+- **Network Considerations** — Account for upload speeds and potential timeouts
+- **Resource Planning** — Schedule large file operations during off-peak hours
+
+## Use Cases
+
+- **Content Archival** — Save generated reports, documents, or media files
+- **Data Backup** — Store processed data or analysis results
+- **Asset Management** — Organize project files and resources
+- **Collaboration** — Share agent outputs with team members through Drive
+- **Automation** — Automatically save outputs from scheduled or triggered agents
+
+The File Save node provides seamless Google Drive integration for agent file management, enabling organized storage and sharing of generated content and processed data.
+
+---
+
+Related Articles
+
+- [Pull Data](https://help.enhanced.ai/en/articles/9221750-pull-data)
+- [Push Data](https://help.enhanced.ai/en/articles/9222588-push-data)
+- [Display Box](https://help.enhanced.ai/en/articles/11626617-display-box)
+- [Data Input](https://help.enhanced.ai/en/articles/11626795-data-input)
+- [Data Output](https://help.enhanced.ai/en/articles/11628826-data-output)
+
+---

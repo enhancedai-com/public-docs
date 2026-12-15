@@ -1,0 +1,27 @@
+---
+title: Functions
+description: "The category of nodes that reshape control flow, run custom logic, and wire branching decisions."
+---
+
+**Functions** is the toolbar category — not a single node. It groups the nodes that let a flow do things beyond "call an AI and take the answer": branch on a condition, loop a counter, run custom code, pick a model at runtime, and bundle related nodes together.
+
+## Nodes in this category
+
+- [Scripting](/nodes/functions/scripting/) — run JavaScript or Python with variables from other nodes.
+- [Decision Paths](/nodes/functions/decision-paths/) — branch on a value: send the flow down path A, B, or C.
+- [Sequence Node](/nodes/functions/sequence-node/) — step through a list and emit items one at a time.
+- [Process Counter](/nodes/functions/process-counter/) — pause for N seconds, or increment/decrement a counter.
+- [Grouping](/nodes/functions/grouping/) — visually bundle related nodes on the canvas.
+- [AI Model Switch](/nodes/functions/ai-model-switch/) — swap which model a downstream AI node uses at runtime.
+
+## When to reach for each
+
+| Need | Node |
+|---|---|
+| Transform a value with code | [Scripting](/nodes/functions/scripting/) |
+| Branch on text, number, or boolean | [Decision Paths](/nodes/functions/decision-paths/) |
+| Fan a list out, one item per iteration | [Sequence Node](/nodes/functions/sequence-node/) |
+| Delay before the next node runs | [Process Counter](/nodes/functions/process-counter/) in `wait` mode |
+| Count runs or iterations | [Process Counter](/nodes/functions/process-counter/) in `up`/`down` mode |
+| Keep the canvas tidy | [Grouping](/nodes/functions/grouping/) |
+| Pick a model from a dropdown or variable | [AI Model Switch](/nodes/functions/ai-model-switch/) |

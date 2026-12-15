@@ -1,0 +1,136 @@
+---
+title: Web Search
+description: ""
+---
+
+## Overview
+
+The Web Search node enables you to perform internet searches and Google Trends lookups from a single node. It supports standard search verticals (web pages, news, images, patents, shopping, and more) plus two Google Trends modes — keyword-based **Trends** and **Trending Now** — so research, trend analysis, and competitive intelligence agents only need one node to cover both surfaces.
+
+> Search Trends was consolidated into Web Search. If you are opening an older agent that used the standalone Search Trends node, it has been migrated in place to Web Search with the equivalent configuration; downstream connections continue to work without changes.
+
+## Search Type Selection
+
+Choose one of the eleven search types using the chip row at the top of the node. Only the options relevant to the chosen type are shown in the settings panel.
+
+| Search type | Backend | Query required | Typical use |
+|---|---|---|---|
+| **Web Search** | SerpApi Google / Bing | Yes | General web pages |
+| **Location** | SerpApi Google Maps | Yes | Businesses, geographic results |
+| **News** | SerpApi Google News | Yes | Current events coverage |
+| **Images** | SerpApi Google Images | Yes | Visual content |
+| **Patents** | SerpApi Google Patents | Yes | Patent databases |
+| **Patent Details** | SerpApi Google Patents | Yes (patent ID) | Patent specifications |
+| **Lens** | SerpApi Google Lens | Yes | Reverse image search |
+| **Shop** | SerpApi Google Shopping | Yes | Product listings |
+| **Trends** | SerpApi `google_trends` | Yes | Interest over time for a keyword |
+| **Trending Now** | SerpApi `google_trends_trending_now` | **No** | Topics trending right now in a region |
+
+## Query Configuration
+
+- **Query Input** — Enter your search terms in the "Enter query" text field. The field is hidden when you select **Trending Now**, which does not use a keyword.
+- **Connection Point** — Can receive the query from any upstream node (for example an Ai Text Generator or Data Input) through the `query` handle.
+- **Variable Interpolation** — Both the typed query and the one coming from an edge support `{{<nodeId>.<field>}}` interpolation; unresolved placeholders are left verbatim.
+
+## Search Engine Selection
+
+- **Engine Options** — Google (default) or Bing. Yahoo, DuckDuckGo, and Yandex are reserved for future updates.
+- **Trends & Trending Now** — Always use Google regardless of the chip selection.
+- **Bing Coverage** — Bing supports a smaller subset of the standard search types (Web Search, News, Images, Shopping). Switching to Bing while a non-supported type is selected automatically switches back to Google.
+
+## Advanced Settings
+
+Open the gear icon next to the engine chip to configure the parameters supported by the current search type. Fields that do not apply to the chosen type are hidden.
+
+### Standard search types (Web Search, Location, News, Images, Patents, Patent Details, Lens, Shop)
+
+- **Country** — Country for localized results. Defaults to United States.
+- **Language** — Language for the returned results. Defaults to English.
+- **Results Count** — Number of results to retrieve (for example 10, 20, 50).
+- **Auto Correct** — Enable automatic correction of spelling mistakes in the query.
+- **Latitude / Longitude** (Location only) — Precise location coordinates.
+- **Patent ID** (Patent Details only) — Specific patent to look up.
+
+### Trends (keyword-based)
+
+- **Query** — The keyword(s) to analyze. Required.
+- **Geo** — Geographic location code (for example `US`, `BR`, `US-CA`). Empty means worldwide.
+- **Category** — SerpApi category id (string) to narrow the trend window. Empty means all categories.
+- **Language** — Language code for the response (for example `en`, `pt-BR`).
+
+### Trending Now
+
+- **Geo** — Geographic location code. Defaults to the country that SerpApi ships out of the box when omitted.
+- **Time range** — `4h`, `24h`, `48h`, or `7d`. Defaults to `24h`.
+- **Category** — SerpApi category id. Empty means all categories.
+- **Active trends only** — When enabled, only currently-active trends are returned.
+- **Language** — Language code for the response.
+- **No query** — Trending Now does not use a keyword; the Query field is hidden.
+
+## Search Results
+
+- **Results Display** — Shows the serialized results in the Output section.
+- **Result Format** — A single text string per the node contract: titles, URLs, snippets for the standard search types; timeline entries for Trends; trending topics with search-volume indicators for Trending Now.
+- **Connection Point** — The `output` handle feeds into any downstream node that reads text (Ai Text Generator, Scripting, Display Box, etc.). Output shape is identical across the three Google Trends modes, so downstream references written for one type keep working if you switch to another.
+
+## Run Prompt Button
+
+- **Location** — Top-right corner of the node.
+- **Function** — Executes the search with the configured parameters on the Temporal worker and returns the result.
+- **Processing** — The call runs against SerpApi for every search type, including Trends and Trending Now.
+- **Results Display** — Search results appear in the output area on completion.
+
+## Query Optimization
+
+- **Specific Terms** — Use clear, specific keywords for more relevant standard search results.
+- **Keyword Strategy** — For Trends, pair closely related keywords (comma-separated) to compare interest over time.
+- **Search Operators** — Standard Google operators work for Web Search, News, and Shop.
+- **Query Length** — Balance between specific enough to be relevant and broad enough to capture useful results.
+
+## Search Type Selection Strategy
+
+- **Purpose Matching** — Pick the type that aligns with the information you need; the settings panel will show only the fields it accepts.
+- **Multi-Type Analysis** — For broad topic coverage, chain several Web Search nodes with different types (for example Web Search → News → Trends).
+- **Trending Now vs Trends** — Use **Trending Now** to surface what is spiking in a region right now; use **Trends** to analyze interest over time for a specific keyword.
+
+## Engine Selection Strategy
+
+- **Result Diversity** — Google and Bing surface different documents for the same query.
+- **Regional Relevance** — Google remains the strongest default outside the US; Bing can complement English-language coverage.
+
+## Agent Architecture
+
+- **Data Pipeline** — Use search results as input for content analysis, trend monitoring, or research agents.
+- **Multi-Query Analysis** — Chain multiple Web Search nodes for comprehensive topic coverage.
+- **Result Processing** — Connect the `output` to text analysis, summarization, or filtering nodes.
+- **Automated Monitoring** — Combine a Trending Now node with a scheduled run to surface what is trending each morning.
+
+## Research Applications
+
+- **Market Research** — Monitor industry trends, competitor mentions, and market developments.
+- **Content Research** — Gather information for content creation, fact-checking, or academic research.
+- **Brand Monitoring** — Track brand mentions, reputation, and public sentiment.
+- **Competitive Intelligence** — Research competitors, industry developments, and market positioning.
+- **Trend Analysis** — Use the Trends and Trending Now modes to drive content planning and campaign timing.
+
+## Use Cases
+
+- **Academic Research** — Gather scholarly articles, research papers, and academic sources.
+- **Business Intelligence** — Monitor industry news, competitor activities, and market trends.
+- **Content Creation** — Research topics, verify facts, gather supporting information, and ride current trends.
+- **SEO Analysis** — Combine Web Search with Trends to analyze keyword interest over time.
+- **News Monitoring** — Track current events and breaking news; pair with Trending Now for signal on what is spiking now.
+- **Product Research** — Research products, reviews, and market availability.
+
+The Web Search node provides comprehensive internet search and Google Trends capabilities in a single node, enabling sophisticated information gathering, research automation, trend analysis, and content discovery agents across multiple search platforms and content types.
+
+---
+
+Related Articles
+
+- [Web Amazon](https://help.enhanced.ai/en/articles/9217497-web-amazon)
+- [US Census Data](https://help.enhanced.ai/en/articles/9231053-us-census-data)
+- [SEC Data](https://help.enhanced.ai/en/articles/9232073-sec-data)
+- [How FluxPrompt Handles Your Data](https://help.enhanced.ai/en/articles/13909637-how-fluxprompt-handles-your-data)
+
+---

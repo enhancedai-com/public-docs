@@ -1,0 +1,222 @@
+---
+title: "Authentication"
+description: "The two ways to authenticate with FluxPrompt MCP — OAuth and service tokens — and when to use each."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Two authentication methods
+
+FluxPrompt's inbound MCP server supports **two** ways to authenticate. Which one you use depends on your client.
+
+<Aside type="note">
+**OAuth is the recommended method for users and developers in every environment** (local, dev, staging and production); it was validated end to end in all of them. Keep static service tokens for header-only and machine-to-machine clients such as n8n, CI and scripts.
+</Aside>
+
+| Method | When to use it | What you do |
+|---|---|---|
+| **OAuth 2.0** | **Recommended for everyone:** Claude Desktop and Claude.ai (connector sign-in), Claude Code / CLI, Codex, and Cursor | Add the server URL as a connector and log in through a FluxPrompt consent screen — **no token** |
+| **Static service token** | Backend / machine-to-machine services, scripts, OpenCode, n8n, and any client that can't or shouldn't run a browser consent flow (Claude Code, Codex and Cursor also accept a key) | Generate a token and put it in the `Authorization` header |
+
+<Aside type="tip">
+**Claude Desktop and Claude.ai users do not use a token.** They add FluxPrompt as a connector by HTTPS URL and choose **Sign in** (OAuth). If a guide tells you to paste a token or a URL into `claude_desktop_config.json`, it is out of date — see [Connect Claude Desktop](/mcp/connect/claude-desktop/). Claude Code has its own guide: [Connect Claude Code](/mcp/connect/claude-code/).
+</Aside>
+
+## Method 1 — OAuth 2.0
+
+OAuth is the right choice for any client that can open a browser. You never see or handle a token.
+
+1. In your client, add `https://mcp.fluxprompt.ai/mcp` as a custom connector (or, in Claude Code, run `claude mcp add --transport http fluxprompt https://mcp.fluxprompt.ai/mcp` and then `/mcp` → **Authenticate**).
+2. The client opens a FluxPrompt login + consent screen.
+3. You log in and see the list of your **Organizations**. All of them are checked; uncheck the ones you don't want to grant, then click **Authorize** (or **Deny**).
+4. The client stores the resulting authorization automatically.
+
+This is the **recommended** method for Claude Desktop, Claude.ai, Claude Code / CLI, Codex, and Cursor, in every environment. The server supports client ID metadata documents (CIMD) and dynamic client registration (DCR) with PKCE `S256`, so clients can register themselves. See the per-client guides for the exact steps.
+
+### What an OAuth grant includes
+
+OAuth access tokens **do not expire**, and there is **no refresh token**: the server only supports the `authorization_code` grant. The client keeps using the same token until you revoke it in [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens), where OAuth grants appear with the type **OAuth**. After a revocation, reconnect the client to authorize again.
+
+What the grant can do is worked out per workspace — see [Scopes are clamped by your role](#scopes-are-clamped-by-your-role) and [One authorization can cover multiple workspaces](#one-authorization-can-cover-multiple-workspaces).
+
+## Method 2 — Static service token
+
+For machine-to-machine clients (backend services), the CLI, Cursor, and n8n, you use a **service token** instead of a browser flow.
+
+### Generate a service token
+
+Any active member of a workspace can generate one in the FluxPrompt UI:
+
+1. Open [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens).
+2. Click **Generate key**. In the **Generate MCP key** dialog, enter a **Key name** (for example `n8n`). If you belong to other organizations, you can also tick them under **Also grant this key access to**.
+3. Choose the scopes. Workspace admins see the scope checkboxes, with `read` preselected. Other members get a read-only key from this dialog (see [Scopes are clamped by your role](#scopes-are-clamped-by-your-role)).
+4. Click **Generate**, then copy the key — it starts with `mcp_` and is **shown only once**. Store it somewhere safe.
+
+Admins see every key and OAuth grant in the workspace; other members see only the keys they created.
+
+### Use the token
+
+The token goes in the `Authorization` header of every MCP request:
+
+```
+Authorization: Bearer mcp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+You usually don't type this header by hand — your client reads it from its config file (see the connection guides for [Cursor](/mcp/connect/cursor/), [n8n](/mcp/connect/n8n/), and [local development](/mcp/connect/local-dev/)).
+
+## Service token security
+
+<Aside type="caution">
+A service token gives its holder whatever its scopes allow — at minimum read access to your workspace agents, and with `write` or `execute` the ability to change or run them. Treat it like a password:
+- Never commit it to a Git repository.
+- Never paste it in a public document or screenshot.
+- Never share it on Slack, email, or in any message that others can see.
+</Aside>
+
+If you believe a service token has been exposed:
+
+1. Revoke it from [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens). Workspace admins can revoke any key; other members can revoke only their own.
+2. Generate a new one.
+3. Update your client config files with the new token.
+
+## Scopes
+
+A key carries one or more of three scopes:
+
+| Scope | Grants | Tools |
+|-------|--------|-------|
+| `read` | List agents, folders and versions, fetch an agent's full structure, and browse node types, AI models, integrations and voices. | [Agents & folders](/mcp/tools/agents-and-folders/), [Nodes & edges](/mcp/tools/nodes-and-edges/), [Versioning](/mcp/tools/versioning/) |
+| `write` | Create and edit agents, folders, nodes and edges; snapshot and publish versions. | [Writing safely](/mcp/tools/writing-safely/), [Agents & folders](/mcp/tools/agents-and-folders/), [Nodes & edges](/mcp/tools/nodes-and-edges/), [Versioning](/mcp/tools/versioning/) |
+| `execute` | Run an agent, poll a run, cancel a run. | [Running agents](/mcp/tools/running-agents/) |
+
+`list_workspaces` and `list_node_types` need no scope at all. `get_node_type` needs `read`. A tool the key's scopes do not cover is refused with `-32401 Insufficient scope`; see [Workspace-level switches](#workspace-level-switches) to tell that apart from a switch refusal. No scope grants access to billing, users, or workspace settings — those are never exposed over MCP.
+
+### One authorization can cover multiple workspaces
+
+A single OAuth authorization or service token is **not** limited to one organization — the same key
+can reach several organizations you belong to (tick them on the consent screen, or under
+**Also grant this key access to** when you generate a key), and scopes are set **per workspace**, so a
+key can carry `write` in one and only `read` in another. Call
+[`list_workspaces`](/mcp/tools/agents-and-folders/#list_workspaces) to see every workspace an
+authorization covers and its scopes in each.
+
+Because of this, every tool except `list_workspaces`, `list_node_types` and `get_node_type` accepts
+an optional `workspaceId` parameter:
+
+- Omit it when the authorization covers exactly one workspace — it is inferred automatically.
+- Pass it when the authorization covers more than one. A call that omits it in that case is refused
+  with `workspace_required`, and the error lists the covered workspace ids so you can choose.
+
+### Scopes are clamped by your role
+
+A client asks for the scopes it wants; you don't pick them on the consent screen, and if it asks for none the grant is `read` only.
+
+If you are not an admin of an organization, requesting `write`/`execute` there yields a grant
+clamped to `read` instead of an error — this applies to each organization separately. A workspace
+admin controls this with the **Let regular members create powerful keys** toggle in
+[Settings → MCP Keys](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens). It is **on by
+default**; when an admin turns it off, non-admin members get `read` only.
+
+The toggle does not change the **Generate key** dialog: only admins see the scope checkboxes there, so
+non-admins always get a read-only key from it. The toggle governs whether a non-admin can hold
+`write`/`execute` through OAuth consent or the API. It is checked only when a key is created or an app
+is reconnected, so keys that already exist keep the scopes they were given.
+
+### Change a key's scopes
+
+A workspace admin can change the scopes of an existing key at any time — there is no need to revoke it
+and issue a new one. In [Settings → MCP Keys](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens),
+the scopes cell of each key in the keys table shows the current scopes as chips with an edit
+(pencil) icon next to them. Click either the chips or the icon, tick the scopes you want, and save.
+Non-admins see the same chips as read-only.
+
+How long the change takes to reach the client depends on the direction:
+
+| Change | When it takes effect |
+|--------|----------------------|
+| Removing a scope (for example `read` + `write` → `read`) | Immediately — the core API reads the key's current scopes on every call. |
+| Adding a scope (for example `read` → `read` + `write`) | Within `MCP_TOKEN_CACHE_TTL` seconds — **10 by default**. |
+
+The MCP server caches the resolved key, scopes included, for `MCP_TOKEN_CACHE_TTL` seconds to avoid a
+round-trip to the core API on every call. So right after an admin grants `write`, the client can keep
+being refused for a few seconds. Retry after ~10 seconds, or reconnect the client.
+
+<Aside type="note">
+The cache can only delay a grant — it can never hand out more access than the key currently carries,
+because the core API validates every call against the key's current scopes.
+</Aside>
+
+### Workspace-level switches
+
+Even with the right scope, two workspace switches must be on. A workspace admin controls them in
+**Settings → MCP Keys**, under **What connected AI assistants are allowed to do**. Both are **on by
+default**.
+
+| Switch in the UI | Internal name in refusals | Turns off |
+|------------------|---------------------------|-----------|
+| **Let AI assistants change things** | `mcp.writes.enabled` | Every write tool for this workspace. |
+| **Let AI assistants run agents** | `mcp.execute.enabled` | `run_agent` for this workspace. Runs started from the app itself are not affected. |
+
+These switches are an **independent** gate: the right scope on the key is not enough while the switch is
+off. The two refusals read differently, which tells you which one to fix:
+
+| Refusal | What it means |
+|---------|---------------|
+| `-32401 Insufficient scope`, with `data.required` naming the scope that was missing | The key does not carry that scope. Edit the key's scopes. |
+| `Tool execution failed: ERROR <id>: feature_disabled: mcp.writes.enabled is off for this workspace` (or `mcp.execute.enabled`) | The key's scopes are fine — the workspace switch is off. Turn the switch on. |
+
+The `<id>` in the second one is a different value on every call, so search your logs for
+`feature_disabled:` rather than for the whole line.
+
+Either way, the fix is in the same place: **Settings → MCP Keys**.
+
+Runs started through MCP are billed and audited against the **owner of the key** that started them, and
+the triggering key/client name appears in the agent's execution history.
+
+## FAQ
+
+<details>
+<summary>Which method should I use?</summary>
+
+Use OAuth whenever your client can open a browser — it is the recommended method for users and developers alike. Use a service token for backend services, scripts, n8n, or any client that can only send a header.
+
+</details>
+
+<details>
+<summary>Can I have multiple service tokens for the same workspace?</summary>
+
+Yes — each token is independent. You can have one token per client (e.g. one for n8n, one for a backend service) and revoke them individually from [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens).
+
+</details>
+
+<details>
+<summary>Does a service token expire?</summary>
+
+No — neither service tokens nor OAuth access tokens expire, so revoke keys you no longer use (see [What an OAuth grant includes](#what-an-oauth-grant-includes)).
+
+</details>
+
+<details>
+<summary>Can I use my regular FluxPrompt API key instead?</summary>
+
+No. The MCP server uses a separate authentication system. Your regular API key will not work.
+
+</details>
+
+<details>
+<summary>What does the MCP server see about my workspace?</summary>
+
+It sees the same agents and structure that the authenticated user can see inside the FluxPrompt UI. It does not have access to credentials, billing, or user management.
+
+</details>
+
+<details>
+<summary>I granted someone write access but their client still only has read</summary>
+
+Check these in order:
+    1. **The workspace switches.** **Let AI assistants change things** (`mcp.writes.enabled`) and **Let AI assistants run agents** (`mcp.execute.enabled`) are an independent gate from the key's scopes — a key that carries `write` is still refused while the switch is off. A switch refusal contains `feature_disabled:`, not `Insufficient scope`.
+    2. **Give it a few seconds.** The MCP server caches resolved keys for `MCP_TOKEN_CACHE_TTL` seconds (10 by default), so a newly added scope can take that long to apply. Retry after ~10 seconds, or reconnect the client.
+    3. **Confirm the change saved.** Reopen [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens) and check that the key's scopes cell shows the scopes you expect.
+    4. **Confirm the client is not holding an old session.** Some clients only re-read the available tools and permissions when they reconnect.
+
+</details>

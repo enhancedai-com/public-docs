@@ -1,0 +1,18 @@
+---
+title: AI Text Summarizer
+description: "Historical help article. No current FluxPrompt node matches this name."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution">
+**This node does not exist in the current FluxPrompt catalog.** The dedicated summarizer node was consolidated into the general-purpose [AI Text Generator](/nodes/text/ai-text-generator/). This page is kept for historical traffic.
+</Aside>
+
+## Summarize with AI Text Generator
+
+Drop an [AI Text Generator](/nodes/text/ai-text-generator/) onto the canvas, wire your source text into its **Content** input, and in the prompt write:
+
+> Summarize the content in N sentences. Keep the tone neutral.
+
+Any model from your [AI Configurations](/settings/ai-configurations/) will do the work. For longer sources, pair with [Large Memory](/nodes/data/large-memory/) so the agent can retrieve and summarize across many documents.

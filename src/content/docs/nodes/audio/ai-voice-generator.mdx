@@ -1,0 +1,281 @@
+---
+title: AI Voice Generator
+description: ""
+---
+
+## Overview
+
+The AI Voice Generator node transforms written text into high-quality audio using cutting-edge text-to-speech (TTS) technology. With support for multiple AI services, extensive voice libraries, custom voice cloning capabilities, and precise audio control, this node enables professional voice synthesis for diverse applications.
+
+## Token Tracking
+
+The node displays "Tokens used: 0" at the top, providing real-time monitoring of your AI voice generation service usage:
+
+- **Resource Management** — Track consumption of TTS service tokens or credits
+- **Cost Control** — Monitor usage to optimize voice generation expenses
+- **Service Quotas** — Stay within allocated generation limits
+- **Budget Planning** — Understand the resource impact of voice synthesis operations
+
+## Voice Library Access
+
+The node provides access to extensive voice libraries through an expandable voice selection interface:
+
+## Pre-built Voice Collection
+
+The system includes a comprehensive library of professional voices:
+
+**Available Voices Include:**
+
+- **Aaliyah** - (English US) Female voice with clear, professional tone
+- **Abigail** - (English US) Female voice with warm, friendly characteristics
+- **Adolfo** - (English US) Male voice with authoritative presence
+- **Adrian** - (English US) Male voice with versatile delivery
+- **April** - (English US) Female voice with energetic, engaging tone
+- **Arthur** - (English US) Male voice with mature, distinguished character
+
+## Voice Characteristics
+
+Each voice includes detailed specifications:
+
+- **Language Support** — Primary language and dialect information
+- **Gender Classification** — Male/female voice categorization
+- **Tone Profile** — Personality and delivery style descriptions
+- **Use Case Optimization** — Voices optimized for specific applications
+
+## Custom Voice Creation
+
+The node offers advanced voice cloning capabilities through the "Clone Voice" feature:
+
+## Voice Cloning Methods
+
+**Two Primary Approaches:**
+
+## Record a Voice Memo (Tab 1)
+
+- **Live Recording** — Real-time voice capture for cloning
+- **Voice Naming** — Custom name assignment for created voices
+- **Recording Interface** — Built-in microphone recording with "Click to record voice" functionality
+- **Quality Control** — Optimized recording process for best cloning results
+- **Instant Processing** — Direct voice clone creation from recordings
+
+## Upload a File (Tab 2)
+
+- **File Upload Support** — Audio and video file compatibility
+- **Multiple Formats** — Supports various audio formats for voice extraction
+- **Voice Naming** — Custom identification for uploaded voice samples
+- **File Processing** — "Click to upload an audio" interface with MP3 format specification
+- **Advanced Extraction** — Voice isolation from uploaded media files
+
+## Voice Clone Process
+
+1. **Sample Preparation** : Provide clear, high-quality voice samples
+2. **Voice Training** : AI analysis and voice characteristic learning
+3. **Clone Creation** : Generation of custom voice model
+4. **Integration** : Addition to personal voice library
+5. **Usage** : Immediate availability for text-to-speech generation
+
+## Content Preparation
+
+The text input field accepts the content for voice generation:
+
+- **Rich Text Support** — Handles various text formats and content types
+- **Length Flexibility** — Accommodates short phrases to longer passages
+- **Dynamic Input** — Can connect to outputs from other agent nodes
+- **Formatting Awareness** — Respects punctuation and text structure for natural delivery
+- **Multi-language Support** — Compatible with various languages depending on voice selection
+
+**Example Text Input:** "Enter the text that will be turned into an audio format."
+
+## System Selection
+
+The node supports multiple AI voice generation services:
+
+## play.ht (Default)
+
+- **Professional Quality** — High-fidelity voice synthesis
+- **Extensive Voice Library** — Large collection of premium voices
+- **Advanced Features** — Sophisticated voice control and customization
+- **Reliability** — Stable service with consistent output quality
+
+## ElevenLabs.io
+
+- **Cutting-Edge Technology** — State-of-the-art voice synthesis
+- **Voice Cloning Excellence** — Industry-leading voice cloning capabilities
+- **Emotional Range** — Advanced emotional expression in generated speech
+- **Premium Quality** — Ultra-realistic voice generation
+
+## Groq
+
+- **Speed Optimization** — Fast processing for quick voice generation
+- **Efficiency Focus** — Optimized for rapid text-to-speech conversion
+- **Quality Balance** — Good quality with faster processing times
+- **Resource Conscious** — Efficient token usage for cost optimization
+
+## Quality Control (play.ht)
+
+**Quality Options:**
+
+- **Draft** — Fast generation with basic quality for testing and previews
+- **Low** — Acceptable quality for casual applications
+- **Medium** — Balanced quality suitable for most use cases (Default)
+- **High** — Enhanced quality for professional applications
+- **Premium** — Maximum quality for critical, high-end productions
+
+## Speed Control
+
+- **Speed Setting** — Adjustable speech rate (Default: 1)
+- **Range** — Typically 0.5-2.0 for slower to faster speech
+- **Natural Pacing** — 1.0 provides normal, conversational speed
+- **Customization** — Fine-tune delivery speed for specific needs
+
+## Audio Technical Settings
+
+- **Sample Rate** — Audio quality specification (Default: 24000 Hz)
+- **Format Options** — Multiple output formats (MP3, WAV, OGG, FLAC)
+- **File Size Control** — Balance between quality and file size
+- **Compatibility** — Format selection based on intended use
+
+## ElevenLabs Advanced Controls
+
+When using ElevenLabs.io, additional sophisticated controls become available:
+
+## Voice Tuning Parameters
+
+**Stability Control (Default: 50%)**
+
+- **Voice Consistency** — Controls variation in voice characteristics
+- **Range** — 0-100% adjustment
+- **Low Values** — More expressive, variable delivery
+- **High Values** — Consistent, stable voice output
+
+**Similarity Boost (Default: 75%)**
+
+- **Voice Accuracy** — Enhances similarity to target voice
+- **Clone Fidelity** — Particularly important for voice cloning
+- **Range** — 0-100% enhancement
+- **Quality Impact** — Higher values improve voice matching
+
+**Style Control (Default: 20%)**
+
+- **Delivery Style** — Adjusts expressive characteristics
+- **Emotional Range** — Controls emotional variation in speech
+- **Natural Expression** — Balance between flat and overly expressive delivery
+- **Content Adaptation** — Adjust style based on content type
+
+## Speaker Boost Feature
+
+- **Voice Enhancement** — "Use Speaker Boost" checkbox option
+- **Quality Improvement** — Enhances voice clarity and presence
+- **Compatibility** — Works with both preset and cloned voices
+- **Performance Impact** — May increase processing time but improves output quality
+
+## Run Prompt Button
+
+The "Run Prompt" button initiates the voice generation process:
+
+- **AI Processing** — Triggers the selected TTS service to convert text to speech
+- **Quality Processing** — Applies selected quality and format settings
+- **Progress Feedback** — Shows generation status during processing
+- **Error Handling** — Provides clear feedback for troubleshooting
+
+## Audio Output
+
+The output section provides access to generated voice content:
+
+- **Audio Player** — Built-in playback controls for immediate review
+- **Download Options** — Direct download of generated audio files
+- **Format Delivery** — Audio delivered in selected format (MP3, WAV, etc.)
+- **Quality Assurance** — Output matches specified quality and technical settings
+
+## Text Preparation Tips
+
+- **Clear Formatting** — Use proper punctuation for natural pauses and intonation
+- **Abbreviation Expansion** — Spell out abbreviations for better pronunciation
+- **Number Formatting** — Write numbers as words for clearer speech
+- **Pronunciation Guides** — Use phonetic spelling for difficult words
+- **Content Length** — Consider optimal length for voice consistency
+
+## Voice Selection Guidelines
+
+- **Purpose Matching** — Choose voices that match your content's tone and purpose
+- **Audience Consideration** — Select voices appropriate for your target audience
+- **Content Type** — Match voice characteristics to content style (professional, casual, etc.)
+- **Language Compatibility** — Ensure voice supports your content's language
+- **Testing** — Preview different voices to find the best fit
+
+## Custom Voice Creation
+
+- **Sample Quality** — Use high-quality, clear recordings for voice cloning
+- **Consistent Environment** — Record in quiet, controlled acoustic environments
+- **Sample Length** — Provide adequate sample duration for effective training
+- **Voice Variety** — Include different emotional tones in training samples
+- **Naming Convention** — Use clear, descriptive names for custom voices
+
+## Service Optimization
+
+- **Quality vs. Speed** — Balance quality needs with processing time requirements
+- **Format Selection** — Choose appropriate output format for intended use
+- **Parameter Tuning** — Adjust advanced settings based on content requirements
+- **Token Management** — Monitor usage across different service providers
+
+## Use Cases
+
+The AI Voice Generator node excels in various applications:
+
+- **Content Creation** — Voiceovers for videos, podcasts, and presentations
+- **E-learning** — Educational content narration and course materials
+- **Accessibility** — Audio versions of written content for visually impaired users
+- **Marketing** — Professional voiceovers for advertisements and promotional content
+- **Audiobooks** — Narrative voice generation for book content
+- **Interactive Applications** — Voice responses for chatbots and virtual assistants
+- **Multilingual Content** — Voice generation in multiple languages and accents
+- **Personal Projects** — Custom voice creation for personal or family use
+
+## Voice Quality Factors
+
+- **Source Text Quality** — Well-formatted text produces better speech output
+- **Voice Selection** — Higher-quality voices generally produce better results
+- **Service Provider** — Different providers excel in different voice qualities
+- **Technical Settings** — Proper configuration impacts final audio quality
+
+## File Management
+
+- **Format Planning** — Choose appropriate format for intended distribution
+- **Storage Requirements** — Consider file size implications for different quality levels
+- **Compatibility** — Ensure output format works with target applications
+- **Backup Strategy** — Save successful voice generations and their settings
+
+## Performance Optimization
+
+- **Batch Processing** — Process multiple texts efficiently using agent automation
+- **Quality Testing** — Test different settings to find optimal configurations
+- **Service Comparison** — Evaluate different providers for specific use cases
+- **Resource Monitoring** — Track token usage across different services and settings
+
+## Voice Cloning Considerations
+
+- **Consent Requirements** — Only clone voices with explicit permission
+- **Ethical Use** — Use voice cloning responsibly and transparently
+- **Legal Compliance** — Follow applicable laws regarding voice reproduction
+- **Disclosure** — Be transparent about AI-generated voice content
+
+## Data Handling
+
+- **Sample Security** — Understand how voice samples are stored and processed
+- **Privacy Policies** — Review service provider privacy policies
+- **Data Retention** — Know how long voice data is retained by services
+- **Commercial Use** — Understand licensing terms for commercial applications
+
+The AI Voice Generator node provides comprehensive text-to-speech capabilities, enabling high-quality voice synthesis with extensive customization options for professional and personal applications.
+
+---
+
+Related Articles
+
+- [Ai Text Generator](https://help.enhanced.ai/en/articles/9067270-ai-text-generator)
+- [Ai Audio Transcriber](https://help.enhanced.ai/en/articles/9077951-ai-audio-transcriber)
+- [Ai Music Generator](https://help.enhanced.ai/en/articles/9095784-ai-music-generator)
+- [Ai Video Generator](https://help.enhanced.ai/en/articles/9236585-ai-video-generator)
+- [How to Use Ai Voice Generator](https://help.enhanced.ai/en/articles/9912601-how-to-use-ai-voice-generator)
+
+---

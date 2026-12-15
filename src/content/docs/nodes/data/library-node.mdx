@@ -1,0 +1,51 @@
+---
+title: Library Node
+description: "Reference and execute a reusable flow from the shared library as one step in your agent."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Library Node** calls a reusable flow from the shared library and runs it as a single step of the current agent. The referenced flow's variable inputs are filled in by this node; its result flows downstream.
+
+## When to use it
+
+Reach for a Library Node when a chunk of behavior already exists as a standalone flow in your library — a lead-qualification check, a document parser, a canonical summarization — and you want to invoke it from several agents without duplicating the canvas.
+
+## Configuration
+
+| Field | Required | Description |
+|---|---|---|
+| `libraryId` | yes | ID of the library entry to execute. |
+| `selectedFlow` | — | ID of the underlying flow (set alongside `libraryId`). |
+| `executionMode` | — | `triggerOnly` fires the flow and continues; `returnAfterFlow` waits for it to complete before the downstream node runs. |
+| `text` | — | Fallback text input, used only when `textData` is empty. |
+| `textData` | — | Text content fed from an upstream edge. |
+| `input` | — | Single value applied to **every** variable input of the referenced flow at once, overriding per-variable values. |
+| `fileLinkData` | — | File URL fed from an upstream edge; takes precedence over `fileLink`. |
+
+### Per-variable inputs
+
+The referenced flow has its own variable inputs (`varInputNode`s). The Library Node fills them in one of two ways:
+
+1. **Per-variable:** for each `varInputNode` id in the referenced flow, the executor first looks at `textData[<varInputNodeId>]` (or `fileLinkData[<varInputNodeId>]` for files/links).
+2. **Dynamic field fallback:** if that key is empty, it looks for a dynamic field literally named `<varInputNodeId>Text` (or `<varInputNodeId>FileLink`) on this node's own data.
+
+Both routes are run through `{{<nodeId>.<key>}}` interpolation before use.
+
+<Aside type="note">
+The per-node keys depend on the referenced flow's contents and are not part of this node's generic schema. Don't invent an id — read it from the referenced flow's canvas.
+</Aside>
+
+## Override every input at once
+
+If you want all variable inputs of the referenced flow to receive the same value — for a uniform smoke-test, for instance — set **`input`**. It overrides every per-variable value above.
+
+## Output
+
+The node emits a `message` output carrying the response from the referenced flow.
+
+## Related
+
+- [Agent Caller](/nodes/external/agent-caller/) — call another agent from a flow with a simpler contract.
+- [Deep Reference Node](/nodes/data/deep-reference-node/) — read a single field from a node in another flow, without running it.
+- [Agent Creator](/nodes/external/agent-creator/) — materialize a new flow from JSON at runtime.

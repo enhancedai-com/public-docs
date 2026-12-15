@@ -1,0 +1,165 @@
+---
+title: US Census Data
+description: ""
+---
+
+## Overview
+
+The US Census Data node provides access to comprehensive demographic, economic, and social statistics from the US Census Bureau. This node enables you to query specific census data categories for any state or the entire United States across different census years, allowing you to gather population statistics, income data, educational attainment, and other demographic information for research and analysis purposes.
+
+## Category Selection
+
+Choose the type of census data to retrieve:
+
+- **Available Categories** — Select from a comprehensive range of demographic and economic data including:
+
+**Population Data** :
+
+- TOTAL_POPULATION_IN_SPECIFIED_AREA
+- TOTAL_POPULATION
+- POPULATION_WHO_ARE_CURRENTLY_MARRIED
+- POPULATION_WHO_ARE_DIVORCED
+- POPULATION_WHO_HAVE_NEVER_MARRIED
+- TOTAL_POPULATION_IN_HOUSEHOLDS
+- POPULATION_UNDER_18_YEARS
+- POPULATION_UNDER_6_YEARS
+- MEDIAN_AGE_TOTAL_POPULATION
+
+**Race and Ethnicity Data** :
+
+- RACE_WHITE_ALONE
+- RACE_BLACK_OR_AMERICAN_ALONE
+- RACE_AMERICAN_INDIAN_AND_ALASKA_NATIVE_ALONE
+- RACE_ASIAN_ALONE
+- RACE_NATIVE_HAWAIIAN_AND_OTHER_PACIFIC_ISLANDER_ALONE
+- SOME_OTHER_RACE_ALONE
+- POPULATION_OF_TWO_OR_MORE_RACES
+- TOTAL_POPULATION_HISPANIC_OR_LATINO
+- MEXICAN_POPULATION
+- PUERTO_RICAN_POPULATION
+- CUBAN_POPULATION
+- DOMINICAN_POPULATION
+- CENTRAL_AMERICAN_POPULATION
+- SOUTH_AMERICAN_POPULATION
+- OTHER_HISPANIC_OR_LATINO_POPULATION
+
+**Income Data** :
+
+- TOTAL_POPULATION_WITH_INCOME_DATA
+- INCOME_BELOW_$10000
+- INCOME_$10000_TO_$14999
+- INCOME_$15000_TO_$19999
+- INCOME_$20000_TO_$24999
+- INCOME_$25000_TO_$29999
+- INCOME_$30000_TO_$34999
+- INCOME_$35000_TO_$39999
+- INCOME_$40000_TO_$44999
+- INCOME_$45000_TO_$49999
+- INCOME_$50000_TO_$59999
+- INCOME_$60000_TO_$74999
+- INCOME_$75000_TO_$99999
+- INCOME_$100000_TO_$124999
+- INCOME_$125000_TO_$149999
+- INCOME_$150000_TO_$199999
+- INCOME_$200000_OR_MORE
+
+**Education Data** :
+
+- LESS_THAN_HIGH_SCHOOL
+- HIGH_SCHOOL_GRADUATE
+- SOME_COLLEGE_OR_ASSOCIATES_DEGREE
+- BACHELOR_DEGREE
+- GRADUATE_OR_PROFESSIONAL_DEGREE
+
+- **Selection Method** — Use the dropdown to browse and select your desired data category
+
+## Year Configuration
+
+- **Year Input** — Specify the census year for your data query
+- **Input Method** — Enter the desired year in the text field (e.g., 2005, 2010, 2020)
+- **Data Availability** — Available years depend on census collection schedules and data releases
+- **Connection Point** — Can receive year values from other agent nodes
+
+## Geographic Selection
+
+- **State Selection** — Choose the geographic scope for your data query
+
+**Available Options** :
+
+- UNITED STATES (for national-level data)
+- Individual state names (TEXAS, CALIFORNIA, NEW YORK, etc.)
+- All 50 states plus District of Columbia available
+
+- **Geographic Scope** — Select between national or state-specific demographic data
+- **Connection Point** — Can receive state selections from other agent nodes
+
+## Census Data Results
+
+- **Data Output** — Displays retrieved census statistics in the Output section
+- **Data Format** — Numerical values and statistics formatted according to the selected category
+- **Statistical Information** — Provides official census bureau data with population counts, percentages, or demographic breakdowns
+- **Connection Point** — Retrieved data can feed into analysis, visualization, or reporting nodes
+
+## Send Button
+
+- **Location** — Top-right corner of the interface
+- **Function** — Initiates the census data query based on configured parameters
+- **Processing** — Retrieves data from US Census Bureau databases
+- **Results Display** — Census statistics appear in the output area upon completion
+
+## Data Selection Strategy
+
+- **Category Relevance** — Choose categories that align with your research objectives or analysis needs
+- **Geographic Appropriateness** — Select appropriate geographic scope (national vs state-level) for your analysis
+- **Time Period Selection** — Use census years that match your research timeframe and data needs
+- **Data Consistency** — Use consistent categories and years when comparing across different states or time periods
+
+## Analysis Considerations
+
+- **Data Interpretation** — Understand census methodology and collection practices for accurate interpretation
+- **Margin of Error** — Consider statistical margins of error, especially for smaller geographic areas
+- **Temporal Changes** — Account for demographic changes between census periods
+- **Comparative Analysis** — Use standardized categories for meaningful comparisons across regions or time periods
+
+## Performance Optimization
+
+- **Specific Queries** — Use precise category selections rather than broad data requests
+- **Batch Processing** — Plan multiple queries efficiently to gather comprehensive data sets
+- **Data Validation** — Verify data accuracy and completeness for critical analysis
+- **Update Frequency** — Understand census data release schedules and update frequencies
+
+## Agent Architecture
+
+- **Data Pipeline** — Use census data as foundation for demographic analysis, market research, or policy studies
+- **Multi-Query Analysis** — Chain multiple census queries for comprehensive demographic profiles
+- **Comparative Studies** — Connect multiple state or year queries for trend analysis
+- **Visualization Integration** — Feed census data into charting and visualization nodes
+
+## Research Applications
+
+- **Demographic Analysis** — Study population characteristics, trends, and distributions
+- **Market Research** — Analyze target demographics for business planning and market analysis
+- **Policy Research** — Support policy development with official demographic statistics
+- **Academic Studies** — Provide authoritative data for academic research and analysis
+
+## Use Cases
+
+- **Population Studies** — Analyze population growth, distribution, and demographic characteristics
+- **Economic Research** — Study income distribution, poverty rates, and economic indicators
+- **Educational Analysis** — Research educational attainment levels and trends
+- **Social Research** — Examine marriage patterns, household composition, and social characteristics
+- **Market Analysis** — Support business decisions with demographic and economic data
+- **Policy Planning** — Inform government planning and resource allocation decisions
+
+The US Census Data node provides authoritative access to official demographic statistics, enabling comprehensive population analysis, market research, and policy development with reliable government data sources.
+
+---
+
+Related Articles
+
+- [Web Search](https://help.enhanced.ai/en/articles/9213409-web-search)
+- [Web Amazon](https://help.enhanced.ai/en/articles/9217497-web-amazon)
+- [SEC Data](https://help.enhanced.ai/en/articles/9232073-sec-data)
+- [How to Use the Node Toolbar in FluxPrompt Agents](https://help.enhanced.ai/en/articles/11740978-how-to-use-the-node-toolbar-in-fluxprompt-agents)
+
+---

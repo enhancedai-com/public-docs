@@ -1,0 +1,74 @@
+---
+title: Large Memory
+description: "Ask natural-language questions against a vector-indexed collection of your documents."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Large Memory** node stores documents in a vector database — a **memory pod** — and lets the flow query that pod with natural language. Use it for long-lived knowledge that a flow needs to look up on demand: product manuals, research corpora, policy libraries, scraped sites.
+
+## Memory pods
+
+A **memory pod** is the container. One pod holds a thematically-grouped set of documents and has its own vector index.
+
+- Select an existing pod from the **Memory Pod** dropdown.
+- Click **+** next to it to create a new pod.
+- Click the pencil icon to edit a pod (add files, remove files, delete the pod).
+
+### Creating a pod
+
+The create modal asks for:
+
+- **Name** — descriptive; this is what you'll pick from the dropdown later.
+- **Documents** — the initial source set, from one of three places:
+  - **Upload from computer** — direct local files.
+  - **FluxPrompt Uploads** — files already uploaded to your workspace.
+  - **FluxPrompt Objects** — processed agent outputs stored as objects.
+
+Click **Create Memory Pod** to finalize. The pod is indexed in the background and becomes queryable within seconds for small collections, longer for large ones.
+
+<Aside type="tip">
+Group documents by topic, not by format. "Product manuals" is a better pod than "PDFs" — the semantic search works best when documents share subject matter.
+</Aside>
+
+## Querying
+
+### Prompt
+
+Enter a natural-language question in the **Prompt** field. The input accepts a connection from another node, so the query can be built dynamically (e.g. from an [AI Text Generator](/nodes/text/ai-text-generator/) or a user-supplied input).
+
+### Model
+
+The AI model that composes the final answer from the retrieved excerpts. Any model in your [AI Configurations](/settings/ai-configurations/) is selectable.
+
+### Advanced settings
+
+- **Return Raw** — on, you get the raw matched excerpts; off, you get a composed answer.
+- **Search Type**
+  - **Similarity Search** — vector cosine match.
+  - **Similarity Search (NER)** — with Named Entity Recognition for sharper matches on entities like names and places.
+- **Top K** — how many excerpts to retrieve. Default 10.
+
+Click **Search in Memory Pod** to run the query.
+
+## Output
+
+The node emits one output carrying:
+
+- The AI-composed answer (or raw excerpts if **Return Raw** is on).
+- Source attribution — which documents each excerpt came from.
+
+Wire the output into any downstream node.
+
+## Use patterns
+
+- **Internal knowledge base** — index company handbooks and answer employee questions.
+- **Research assistant** — index a corpus of papers, let the flow answer specific questions with citations.
+- **Dynamic FAQ** — index support articles; use a [FluxBot](/fluxbots/custom-ai-chat-creation/) to expose the pod as a chat.
+
+## Related
+
+- [Small Memory](/nodes/data/small-memory/) — session-scoped memory for short-term state.
+- [Large Memory with chat](/agents/large-memory-with-chat/) — wire a pod into a chat UI.
+- [Pull Data](/nodes/data/pull-data/) — read structured data instead of semantic search.
+- [How FluxPrompt handles your data](/privacy/how-fluxprompt-handles-your-data/) — privacy details for stored documents.

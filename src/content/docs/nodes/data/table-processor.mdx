@@ -1,0 +1,35 @@
+---
+title: Table Processor
+description: "Hold a spreadsheet-like table on the canvas and forward one selected column downstream."
+---
+
+The **Table Processor** node holds a two-dimensional table — rows × columns — and emits **one column** to downstream nodes. Use it when a flow needs to carry structured tabular data between steps, or when a human-edited table is the source of truth for a run.
+
+## When to use it
+
+- A flow needs a hand-filled lookup (products → prices, countries → tax rates).
+- An upstream node produces a table (CSV import, SQL result) and you want to pipe one column onward.
+- You want a table visible on the canvas for traceability — not hidden inside a code node.
+
+## Configuration
+
+| Field | Required | Description |
+|---|---|---|
+| `tableData` | yes | The table's columns and rows. |
+| `selectOutputTable` | — | The column name to forward as output. |
+
+### Loading the table
+
+- **Type it directly** in the Table Processor editor.
+- **Connect an upstream node** (SQL Database, API Caller, CSV import) into `tableData`.
+- **Both** — the table starts from the upstream shape and you edit cells in place.
+
+## Output
+
+The selected column becomes the node's downstream value. If no column is selected, nothing flows to the next node.
+
+## Related
+
+- [SQL Database](/nodes/data/sql-database/) — query a DB into a tabular result; feed it into Table Processor to pick a column.
+- [Scripting](/nodes/functions/scripting/) — transform the table further before emitting.
+- [Pull Data](/nodes/data/pull-data/) — read structured data that already lives in your workspace.

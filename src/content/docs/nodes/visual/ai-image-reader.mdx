@@ -1,0 +1,156 @@
+---
+title: AI Image Reader
+description: ""
+---
+
+## Overview
+
+The AI Image Reader node enables you to analyze and interpret images using various AI vision models from different providers. This node supports multiple AI systems including OpenAI, Gemini, Blip 2, Anthropic, and Ideogram, offering flexibility in choosing the best model for your specific image analysis needs.
+
+## Input Configuration
+
+Each input section can be expanded or collapsed by clicking the arrow icon next to the section name, allowing you to organize your workspace and focus on the fields you need.
+
+## Prompt Section
+
+The primary input for your image analysis request:
+
+- **Purpose** — Enter specific instructions or questions about what you want the AI to extract or analyze from the image
+- **Connection Point** — Can receive prompts from other agent nodes
+- **Best Practices** — Be clear and specific about what information you want extracted or what analysis you need performed
+
+## Image Input Section
+
+Provide the image you want analyzed:
+
+- **URL Input** — Enter a direct image link in the provided text field
+- **File Upload** — Click "Connect or Upload Image" to upload images from your computer
+- **Connection Point** — Can receive image data from other agent nodes
+- **Supported Formats** — Various image formats including PNG, JPG, and other common types
+
+## Advanced Settings
+
+Access detailed configuration options by clicking on the model dropdown at the bottom of the node interface. This opens the Settings panel where you can select different AI providers and fine-tune various parameters for your chosen model.
+
+## OpenAI Models
+
+- **Strengths** — High-quality image analysis with strong text recognition and scene understanding
+- **Best For** — Detailed image descriptions, OCR tasks, and complex visual analysis
+
+**Available Settings** :
+
+- **Open AI Model** — Select from available GPT vision models (GPT-4o, etc.)
+- **Tokens** — Set maximum output length (default: 1500)
+- **Temperature** — Control creativity and randomness in responses (0.0-1.0, default: 0.5)
+- **F-Penalty** — Adjust frequency penalty to reduce repetition (0.0-2.0, default: 0.5)
+- **P-Penalty** — Control presence penalty to encourage topic diversity (0.0-2.0, default: 0.5)
+
+## Gemini Models
+
+- **Strengths** — Fast processing with strong multimodal understanding
+- **Best For** — Quick image analysis and efficient batch processing
+
+**Available Settings** :
+
+- **Max Output Tokens** — Set maximum response length (default: 2500)
+- **Temperature** — Control creativity of responses (0.0-1.0, default: 0)
+- **Top-P** — Nucleus sampling parameter for response diversity (0.0-1.0)
+- **Top-K** — Limit token choices for consistent outputs (integer value)
+
+## Blip 2 Models
+
+- **Strengths** — Specialized in image captioning and visual question answering
+- **Best For** — Generating natural language descriptions of images
+
+**Available Settings** :
+
+- **Temperature** — Control response creativity (0.0-1.0, default: 0)
+- **Use Nucleus Sampling** — Toggle to enhance description quality by focusing on most relevant annotations
+
+## Anthropic Models
+
+- **Strengths** — Thoughtful analysis with strong reasoning capabilities
+- **Best For** — Detailed image interpretation and complex visual reasoning tasks
+- **Available Settings** — Model-specific parameters available when selected
+
+## Ideogram Models
+
+- **Strengths** — Efficient processing with focus on text and symbol recognition
+- **Best For** — Document analysis and text extraction from images
+- **Available Settings** — Model-specific parameters available when selected
+
+## Analysis Results
+
+- **Main Output** — Displays the AI's analysis, description, or extracted information in the Output section
+- **Scrollable Content** — Handle long responses with scroll functionality
+- **Copy Functionality** — Easy copying of analysis results
+- **Connection Point** — Output can feed into other agent nodes for further processing
+
+## Processing Management
+
+- **Token Usage** — Track consumption displayed at top of interface
+- **Model Indicator** — Shows selected model and current settings
+- **Processing Status** — Visual feedback during analysis
+
+## Read Image Button
+
+- **Location** — Top-right corner of the interface
+- **Function** — Initiates AI image analysis
+- **Visual Feedback** — Button provides immediate response when clicked
+- **Processing** — Shows analysis progress and completion
+
+## Prompt Optimization
+
+- **Be Specific** — Clear, detailed prompts about what you want extracted or analyzed yield better results
+- **Ask Direct Questions** — Frame your requests as specific questions rather than general instructions
+- **Specify Output Format** — Request structured formats like lists, tables, or specific data types when needed
+- **Include Context** — Provide relevant background information that might help the AI understand the image better
+
+## Model Selection Guidelines
+
+- **OpenAI** — Choose for comprehensive image analysis and strong text recognition capabilities
+- **Gemini** — Select for fast processing and efficient multimodal understanding
+- **Blip 2** — Use for natural language image descriptions and visual question answering
+- **Anthropic** — Pick for detailed reasoning and thoughtful image interpretation
+- **Ideogram** — Select for document analysis and text extraction tasks
+
+## Parameter Tuning
+
+- **Temperature Settings** — Use lower values (0.0-0.3) for factual extraction, higher values (0.7-1.0) for creative descriptions
+- **Token Management** — Adjust output limits based on expected response length
+- **Sampling Parameters** — Fine-tune Top-P and Top-K for optimal response quality and diversity
+- **Penalty Settings** — Use frequency and presence penalties to control repetition and topic focus
+
+## Image Quality Considerations
+
+- **Resolution** — Higher resolution images generally produce better analysis results
+- **Clarity** — Ensure text and important details are clearly visible
+- **Lighting** — Well-lit images with good contrast improve recognition accuracy
+- **Format** — Use standard image formats and avoid heavily compressed files when possible
+
+## Agent Integration
+
+- **Input Connections** — Connect prompts and images from other nodes for automated processing
+- **Output Usage** — Analysis results can feed into text processing, data extraction, or reporting nodes
+- **Batch Processing** — Use multiple instances for processing image collections
+
+## Performance Optimization
+
+- **Model Efficiency** — Choose appropriate models based on task complexity and speed requirements
+- **Token Management** — Balance response completeness with processing efficiency
+- **Quality Control** — Implement validation steps for extracted data accuracy
+- **Error Handling** — Plan for cases where images cannot be processed or analysis fails
+
+The AI Image Reader provides comprehensive image analysis capabilities with multiple AI systems and fine-tuned control options, enabling sophisticated visual content interpretation agents.
+
+---
+
+Related Articles
+
+- [Ai Text Generator](https://help.enhanced.ai/en/articles/9067270-ai-text-generator)
+- [Ai Image Generator](https://help.enhanced.ai/en/articles/9067918-ai-image-generator)
+- [Ai Audio Transcriber](https://help.enhanced.ai/en/articles/9077951-ai-audio-transcriber)
+- [Web Amazon](https://help.enhanced.ai/en/articles/9217497-web-amazon)
+- [Ai Video Generator](https://help.enhanced.ai/en/articles/9236585-ai-video-generator)
+
+---

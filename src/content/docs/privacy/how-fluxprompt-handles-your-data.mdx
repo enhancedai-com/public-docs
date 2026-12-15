@@ -1,0 +1,104 @@
+---
+title: How FluxPrompt handles your data
+description: "Exactly what leaves FluxPrompt when a flow runs, who it is sent to, and how to limit exposure."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+FluxPrompt is an orchestration layer. It does not train its own models. Every AI result comes from an external provider you selected; every web result comes from a search engine. This page documents what leaves FluxPrompt on each kind of node run, how session memory behaves, and what guardrails you can set.
+
+## What leaves FluxPrompt on an AI node
+
+When an **AI Text Generator** (or any AI-powered node) runs, the following fields are packaged and sent to the selected provider's API:
+
+- **Prompt** — the main instruction or question.
+- **Content and Context** — background data and any connected node outputs.
+- **Instructions** — formatting or structural guidance.
+- **Persona** — voice or tone definitions.
+- **Model parameters** — temperature, Top-P, Top-K, token limits, and provider-specific settings.
+
+These are combined into a single API request to the provider you picked.
+
+### Provider data policies
+
+| Provider | Model examples | Default API retention | Policy |
+| --- | --- | --- | --- |
+| Anthropic | Claude 3, Claude 3.5 | Zero-day — inputs and outputs not stored or used for training | anthropic.com/privacy |
+| OpenAI | GPT-4, GPT-4o | See OpenAI's API policy | openai.com/policies/privacy-policy |
+| Google Gemini | Gemini 1.5 Pro, Flash | Zero-day — API inputs not used to train by default | policies.google.com/privacy |
+| Groq | Llama, Mixtral via Groq | Zero-day — API data not stored or used for training by default | groq.com/privacy |
+| Perplexity | Sonar, Sonar Pro | Zero-day — API data not retained or used for training | perplexity.ai/privacy |
+| Open source | Various community models | Varies by host | Varies by host |
+
+<Aside type="caution">
+FluxPrompt does not control how third-party providers store, log, or use data submitted to their APIs. Review each provider's API-specific terms before sending sensitive or personally identifiable information through any node.
+</Aside>
+
+### API vs consumer products
+
+Requests go to each provider's **API endpoint**, not their consumer product (ChatGPT, Claude.ai, and so on). API data handling is often different — and typically more restrictive — than consumer product policy. Refer to the API-specific terms when deciding what is acceptable to send.
+
+## What leaves FluxPrompt on a Web Search node
+
+When a **Web Search** node runs, the following data is sent to the selected search engine's API:
+
+- **Search query** — the exact terms entered or passed in.
+- **Configuration parameters** — country/region, language, result count, search type (web, news, images, patents, ...).
+
+### Search engine policies
+
+| Engine | Policy |
+| --- | --- |
+| Google | policies.google.com |
+| Bing | privacy.microsoft.com |
+| DuckDuckGo | duckduckgo.com/privacy |
+
+<Aside type="tip">
+If privacy is a concern, select DuckDuckGo. It does not store personal search histories or track users across queries.
+</Aside>
+
+### Search results
+
+Titles, URLs, snippets, and metadata are returned into the flow's data pipeline. If downstream nodes pass this content into an AI node, the results travel to the AI provider too.
+
+## Session behavior
+
+By default, each flow run is independent:
+
+- Each **Run Prompt** builds a fresh request and sends it to the provider.
+- No prior-run history is carried forward automatically.
+- The provider only sees what is currently in the node's input fields.
+
+### Persisting state across runs
+
+To keep context across runs, you must wire it explicitly:
+
+- Connect a previous node's output into the next node's **Content and Context** input.
+- Use [Small Memory](/nodes/data/small-memory/) or [Large Memory](/nodes/data/large-memory/) to store and retrieve state across turns.
+- Chain nodes so the context accumulates through the pipeline.
+
+Without that wiring, every run is stateless from the AI provider's perspective.
+
+## Token usage and logs
+
+- **Token usage** shows per-run on the node itself. Totals are summarized in [Token Usage](/settings/token-usage/).
+- **Logs** sit in the expandable Logs section of each node: timings, request details, and error information.
+- Logs are session-scoped and intended for debugging.
+
+## FluxPrompt retention
+
+FluxPrompt retains data needed to operate the platform: agent configurations, run logs, and account information. See the [FluxPrompt Privacy Policy](https://www.enhanced.ai/privacy) for the full statement.
+
+## Guardrails to apply
+
+- **Avoid sensitive data in prompts.** Do not include PII, financial data, health records, or confidential business data unless you've verified the provider's enterprise terms.
+- **Use anonymized fixtures** when testing flows.
+- **Pick providers intentionally.** Review each policy before sending sensitive workflows; enterprise agreements may offer stronger guarantees.
+- **Pass minimal context.** Only connect what the AI genuinely needs — don't fan broad context into narrow nodes.
+- **Monitor token logs.** A sudden jump in tokens is often over-shared context.
+
+## Related
+
+- [AI Configurations](/settings/ai-configurations/) — pick and configure providers.
+- [Large Memory](/nodes/data/large-memory/) — persistent vector-indexed knowledge.
+- [FluxPrompt API reference](/api-reference/fluxprompt-api/) — the surface for your own integrations.

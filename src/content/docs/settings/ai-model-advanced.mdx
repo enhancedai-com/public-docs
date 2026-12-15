@@ -1,0 +1,74 @@
+---
+title: AI model advanced settings
+description: ""
+---
+
+**Temperature**
+
+In the context of AI models, "temperature" is a hyperparameter that controls the randomness of the model's output. It affects how likely the model is to choose less probable words or tokens when generating text.
+
+Here's a brief overview of how temperature works:
+
+1. Low Temperature (e.g., close to 0):
+
+- The model becomes more deterministic.
+
+- It tends to choose the most likely next word or token according to its training data.
+
+- The output is more predictable and focused but can be repetitive or lack creativity.
+
+2. High Temperature (e.g., closer to 1 or above):
+
+- The model's behavior becomes more random.
+
+- It has a higher chance of selecting less probable words or tokens.
+
+- The output can be more diverse and creative but may also become less coherent or relevant.
+
+For example, setting a temperature of 0.7 often strikes a balance between creativity and coherence, while setting it at 1.5 might result in very unpredictable and varied responses.
+
+To summarize, adjusting the temperature allows you to control the trade-off between predictability and creativity in the AI model's responses.
+
+**F and P Penalties**
+
+When using AI models, particularly in the context of language models, "F" and "P" penalties refer to specific techniques used to adjust the model's output to control for repetition and creativity. These penalties are part of the fine-tuning process that helps shape how the AI generates text.
+
+1. Frequency Penalty (F Penalty):
+
+- The frequency penalty reduces the likelihood of the model repeating the same tokens (words or phrases) within a given context.
+
+- It works by penalizing tokens that have already appeared frequently in the generated text.
+
+- This encourages more diverse word usage and can help prevent repetitive outputs, making the responses more interesting and varied.
+
+- For example, if a token has already been used several times in a conversation, it will be less likely to be chosen again due to this penalty.
+
+2. Presence Penalty (P Penalty):
+
+- The presence penalty discourages the model from reusing any token that has already been used at least once in the generated text.
+
+- Unlike frequency penalty which scales with how often a token is repeated, presence penalty applies uniformly regardless of how many times a token appears.
+
+- This can lead to even greater diversity by ensuring that once a word has been used, its probability of being reused drops significantly.
+
+- This is particularly useful for generating creative content where uniqueness is highly valued.
+
+Both penalties are adjustable parameters that can be tuned depending on the desired outcome. If you want more creative and less repetitive responses from an AI model, you might increase these penalties. Conversely, if you want more consistent terminology or phrasing (perhaps for technical writing or legal documents), you might lower these penalties.
+
+In summary:
+
+- Frequency Penalty: Reduces likelihood based on how often tokens appear; controls repetition within outputs.
+
+- Presence Penalty: Reduces likelihood based on whether tokens have appeared at all; enhances uniqueness and creativity.
+
+---
+
+Related Articles
+
+- [Ai Text Generator](https://help.enhanced.ai/en/articles/9067270-ai-text-generator)
+- [Ai Image Reader](https://help.enhanced.ai/en/articles/9076942-ai-image-reader)
+- [Ai Music Generator](https://help.enhanced.ai/en/articles/9095784-ai-music-generator)
+- [Ai Video Generator](https://help.enhanced.ai/en/articles/9236585-ai-video-generator)
+- [Ai Model Switch](https://help.enhanced.ai/en/articles/9237145-ai-model-switch)
+
+---

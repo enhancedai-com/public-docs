@@ -1,0 +1,83 @@
+---
+title: Agent Creator
+description: "Generate a whole agent at runtime from JSON node and edge definitions."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Agent Creator** node takes two JSON inputs — a list of nodes and a list of edges — and materializes a new agent from them. Use it for template deployment, agent replication, migration, or any flow that composes agents programmatically.
+
+## Inputs
+
+### Nodes JSON
+
+An array of node definitions. Each entry needs:
+
+- **id** — unique identifier within the agent.
+- **type** — the node type key (e.g. `aiTextGenerator`, `fileSave`).
+- **data** — node-specific configuration.
+- **position** — `{ x, y }` placement on the canvas.
+
+Example:
+
+```json
+{
+  "id": "node-1",
+  "type": "aiTextGenerator",
+  "data": { "label": "Draft reply", "configuration": { /* ... */ } },
+  "position": { "x": 100, "y": 200 }
+}
+```
+
+### Edges JSON
+
+An array of connections between the nodes above.
+
+- **id** — unique edge id.
+- **source** / **target** — node ids being connected.
+- **sourceHandle** / **targetHandle** — the specific output and input ports.
+
+Example:
+
+```json
+{
+  "id": "edge-1",
+  "source": "node-1",
+  "target": "node-2",
+  "sourceHandle": "text",
+  "targetHandle": "prompt"
+}
+```
+
+Both fields accept connections from upstream nodes, so you can build the JSON dynamically — from an [API Caller](/nodes/external/api-caller/) response, a template loaded by [Pull Data](/nodes/data/pull-data/), or a [Scripting](/nodes/functions/scripting/) step that synthesizes it.
+
+## Running
+
+Click **Automate Nodes** in the top-right of the node. The JSON is validated, then the new agent is created with the specified nodes and connections.
+
+<Aside type="caution">
+Edges whose `source`/`target` don't match a node in the Nodes JSON are rejected. Validate both JSON blobs together before running.
+</Aside>
+
+## Getting a reference JSON
+
+The quickest way to get a working schema is to copy it from an existing agent:
+
+1. Open the agent's [Agent Global Node](/agents/agent-global-node/).
+2. Expand **Agent Information**.
+3. Click **Show Agent JSON** and copy the nodes and edges arrays.
+
+Use that as a template, edit the fields you want parameterized, and feed the result into Agent Creator.
+
+## Use patterns
+
+- **Template library** — keep JSON templates in a storage bucket; pull one and materialize it on demand.
+- **Replication at scale** — create one agent per customer from a parameterized template.
+- **Cross-environment promotion** — export from staging, import into production.
+
+## Related
+
+- [Agent Global Node](/agents/agent-global-node/) — the source of the reference JSON schema.
+- [API Caller](/nodes/external/api-caller/) — fetch the template from an external source.
+- [API Configuration](/nodes/external/api-configuration/) — stored credentials for the fetch.
+- [Data Output](/nodes/external/data-output/) — emit the created agent's id back to a caller.

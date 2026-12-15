@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+	--sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+	--sl-font-mono: 'Geist Mono', 'SF Mono', Menlo, Consolas, monospace;
+	--sl-content-width: 72rem;
+}
+
+/* Dark (Mintlify doesn't ship light-only; a matched dark palette is derived) */
+:root,
+::backdrop {
+	--sl-color-black: #0a0b0d;
+	--sl-color-white: #f3f5f7;
+	--sl-color-gray-1: #f3f5f7;
+	--sl-color-gray-2: #c8ccd1;
+	--sl-color-gray-3: #8a8f97;
+	--sl-color-gray-4: #5c6269;
+	--sl-color-gray-5: #242629;
+	--sl-color-gray-6: #141518;
+
+	--sl-color-bg: #0a0b0d;
+	--sl-color-bg-nav: #0a0b0d;
+	--sl-color-bg-sidebar: #0a0b0d;
+	--sl-color-bg-inline-code: #1a1c1f;
+
+	--sl-color-text: #c8ccd1;
+	--sl-color-text-accent: #8794ff;
+	--sl-color-text-invert: #ffffff;
+
+	/* Flux blue — brand accent, CTAs, active state, link */
+	--sl-color-accent-low: rgba(54, 80, 222, 0.2);
+	--sl-color-accent: #3650de;
+	--sl-color-accent-high: #8794ff;
+	--sl-color-bg-accent: #3650de;
+
+	--sl-color-hairline-light: #2a2d31;
+	--sl-color-hairline: #242629;
+	--sl-color-hairline-shade: #0a0b0d;
+
+	--sl-color-backdrop-overlay: rgba(10, 11, 13, 0.72);
+}
+
+/* Light — Mintlify's primary voice: white canvas, dense docs grey ladder */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: #0a0a0a;
+	--sl-color-gray-1: #1a1a1a;
+	--sl-color-gray-2: #2a2d33;
+	--sl-color-gray-3: #4a4e55;
+	--sl-color-gray-4: #6a6f78;
+	--sl-color-gray-5: #c7cbd1;
+	--sl-color-gray-6: #e5e7eb;
+	--sl-color-gray-7: #f6f7f8;
+	--sl-color-black: #ffffff;
+
+	--sl-color-bg: #ffffff;
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #ffffff;
+	--sl-color-bg-inline-code: #f6f7f8;
+
+	--sl-color-text: #2a2d33;
+	--sl-color-text-accent: #2a3fb5;
+	--sl-color-text-invert: #ffffff;
+
+	--sl-color-accent-low: #e8ecfd;
+	--sl-color-accent: #3650de;
+	--sl-color-accent-high: #2a3fb5;
+	--sl-color-bg-accent: #3650de;
+
+	--sl-color-hairline-light: #f0f1f3;
+	--sl-color-hairline: #e5e7eb;
+	--sl-color-hairline-shade: #f0f1f3;
+
+	--sl-color-backdrop-overlay: rgba(10, 10, 10, 0.4);
+}
+
+/* Mintlify documentation-grade body: 16px Inter, 1.5 leading */
+body {
+	font-weight: 400;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings: tight negative tracking at display, relax toward body */
+:where(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+:where(h1) { letter-spacing: -0.028em; }
+:where(h2) { letter-spacing: -0.02em; }
+
+/* Nav hairline (no shadow — Mintlify runs flat) */
+header.header {
+	border-bottom: 1px solid var(--sl-color-hairline);
+	box-shadow: none;
+}
+
+/* Drop the hairline between the page title panel and the body panel */
+.content-panel + .content-panel {
+	border-top: 0;
+}
+
+/* Drop the vertical rule between the body and the "On this page" rail */
+.right-sidebar {
+	border-inline-start: 0;
+}
+
+/* Focus ring — mint at 50% */
+:focus-visible {
+	outline-color: color-mix(in srgb, var(--sl-color-accent) 50%, transparent);
+	outline-offset: 2px;
+}
+
+/* Inline code — Mintlify's rounded chip with a hairline */
+:not(pre) > code {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 4px;
+	padding: 1px 6px;
+	font-size: 0.875em;
+	font-weight: 500;
+}
+
+/* Code blocks: 8px corners per Mintlify's spec */
+pre.astro-code,
+.expressive-code pre,
+pre {
+	border-radius: 8px;
+}
+
+/* Aside — flat, hairline, soft accent tint. Clean docs-card feel */
+.starlight-aside {
+	padding: 1.125rem 1.375rem;
+	border-inline-start-width: 3px;
+	border-radius: 10px;
+	background-color: color-mix(in srgb, var(--sl-color-asides-border) 8%, var(--sl-color-bg));
+	box-shadow: none;
+	margin-block: 1.5rem;
+}
+:root[data-theme='light'] .starlight-aside {
+	background-color: color-mix(in srgb, var(--sl-color-asides-border) 5%, var(--sl-color-bg));
+}
+.starlight-aside__title {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	gap: 0.5rem;
+	color: var(--sl-color-asides-text-accent);
+}
+.starlight-aside__icon {
+	font-size: 1.125em;
+	opacity: 0.95;
+}
+.starlight-aside__title + .starlight-aside__content {
+	margin-top: 0.5rem;
+}
+.starlight-aside__content {
+	color: var(--sl-color-text);
+	line-height: 1.6;
+}
+.starlight-aside__content > :first-child { margin-top: 0; }
+.starlight-aside__content > :last-child { margin-bottom: 0; }
+
+/* Sidebar nav — Mintlify's rounded-sm active pill with mint-ink text */
+nav[aria-labelledby='starlight__sidebar'] a[aria-current='page'],
+.sidebar-pane a[aria-current='page'] {
+	background-color: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
+	border-radius: 6px;
+	font-weight: 500;
+}
+
+/* Sidebar rhythm — more air between items */
+.sidebar-pane .top-level > li + li { margin-top: 1rem; }
+.sidebar-pane a,
+.sidebar-pane summary { padding-block: 0.45em; }
+.sidebar-pane ul ul li + li { margin-top: 0.125rem; }
+
+/* Links in prose: mint accent on hover/underline */
+.sl-markdown-content a[href] {
+	color: var(--sl-color-text-accent);
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
+/* Table rows: soft hairline per Mintlify docs grid */
+.sl-markdown-content :is(th, td) {
+	border-color: var(--sl-color-hairline-light);
+}
+
+/* Landing page (splash): go edge-to-edge, drop the centered max-width */
+html[data-has-hero] .main-frame,
+html[data-has-hero] .main-pane,
+html[data-has-hero] main {
+	max-width: none;
+}
+html[data-has-hero] .hero,
+html[data-has-hero] main > .content-panel {
+	max-width: none;
+	padding-inline: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+html[data-has-hero] .sl-container {
+	max-width: none;
+	margin-inline: 0;
+}
+html[data-has-hero] .hero > .sl-flex {
+	max-width: none;
+	gap: 1.25rem;
+}
+/* Tighten vertical rhythm on the splash */
+html[data-has-hero] .hero {
+	padding-block: 1.75rem 0.5rem;
+}
+html[data-has-hero] .hero .stack {
+	gap: 0.75rem;
+}
+html[data-has-hero] .hero .copy {
+	gap: 0.375rem;
+}
+html[data-has-hero] .hero .actions {
+	margin-top: 0.5rem;
+	gap: 0.625rem;
+}
+html[data-has-hero] .hero h1 {
+	font-size: clamp(var(--sl-text-2xl), calc(0.25rem + 3.2vw), var(--sl-text-5xl));
+}
+html[data-has-hero] .hero .tagline {
+	font-size: clamp(var(--sl-text-base), calc(0.0625rem + 1vw), var(--sl-text-lg));
+}
+html[data-has-hero] main > .content-panel {
+	padding-block: 0.5rem 2rem;
+}
+html[data-has-hero] main > .content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0;
+}

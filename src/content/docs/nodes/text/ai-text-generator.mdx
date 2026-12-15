@@ -1,0 +1,191 @@
+---
+title: AI Text Generator
+description: ""
+---
+
+## Overview
+
+The AI Text Generator node enables you to create text content using various AI models from different providers. This node supports multiple AI systems including Anthropic, OpenAI, Gemini, Open Source models, Groq, and Perplexity, offering flexibility in choosing the best model for your specific text generation needs.
+
+## Input Configuration
+
+Each input section can be expanded or collapsed by clicking the arrow icon next to the section name, allowing you to organize your workspace and focus on the fields you need.
+
+## Prompt Section
+
+The primary input for your text generation request:
+
+- **Purpose** — Enter your main question or request for the AI to process
+- **Connection Point** — Can receive prompts from other agent nodes
+- **Best Practices** — Be clear and specific about what you want the AI to generate
+
+## Content and Context Section
+
+Provide additional background information to influence the AI's response:
+
+- **Purpose** — Add relevant context, background information, or data that should inform the AI's response
+- **Connection Point** — Can receive contextual data from other agent nodes
+
+## Instructions Section
+
+Specify how you want the AI to structure or format its response:
+
+- **Purpose** — Guide the tone, style, format, or specific requirements for the generated content
+- **Connection Point** — Can receive formatting instructions from other agent nodes
+
+## Persona Section
+
+Define the voice, style, or perspective for the AI's response:
+
+- **Purpose** — Customize the AI's voice and tone to match your needs (professional, casual, expert, etc.)
+- **Connection Point** — Can receive persona definitions from other agent nodes
+
+## AI Model Selection
+
+Choose from multiple AI providers:
+
+- **Anthropic** — Claude models for reasoning and analysis
+- **Gemini** — Google's AI models for various tasks
+- **OpenAI** — GPT models
+- **Open Source** — Community-developed models
+- **Groq** — High-performance inference models
+- **Perplexity** — Search-enhanced AI models
+
+## Advanced Settings
+
+Access detailed configuration options by clicking on the model dropdown at the bottom of the node interface. This opens the Advanced Settings panel where you can fine-tune various parameters for your selected AI model.
+
+## Output Configuration
+
+**Auto Setting Toggle**
+
+- **Purpose** — Automatically optimize output token limits
+- **Manual Override** — Disable to set custom token limits
+- **Token Display** — Shows current token limit (e.g., 8192)
+
+## Model Parameters
+
+**Temperature (Creativity Control)**
+
+- **Range** — 0.0 to 1.0
+- **Default** — 0.2 - 0.5 depending on model
+- **Purpose** — Controls randomness and creativity in responses
+- **Low Values** — More focused, deterministic output
+- **High Values** — More creative, varied responses
+
+**Top-P (Nucleus Sampling)**
+
+- **Range** — 0.0 to 1.0
+- **Default** — 0.8 - 1.0 depending on model
+- **Purpose** — Controls the diversity of word choices
+- **Implementation** — Considers only the most probable tokens
+
+**Top-K (Token Selection)**
+
+- **Range** — 1 to high values (typically 40-50)
+- **Purpose** — Limits the number of token choices considered
+- **Effect** — Lower values create more focused responses
+
+## System-Specific Parameters
+
+**OpenAI Advanced Settings:**
+
+- **F-Penalty** — Frequency penalty to reduce repetition
+- **P-Penalty** — Presence penalty to encourage topic diversity
+- **Value Range** — Typically 0.0 to 2.0 with 0.5 defaults
+
+**Groq Settings:**
+
+- **Seed Control** — Set seed value for reproducible outputs
+- **Max Tokens** — Configure maximum response length
+- **Groq Stop** — Custom stop sequences
+
+**Perplexity Settings:**
+
+- **Type Selection** — Choose between sonar and sonar-pro
+- **Search Context Size** — Low, Medium, or High
+- **Integration** — Web search capabilities built-in
+
+## Stream Configuration
+
+- **Stream Enabled** — Toggle real-time response streaming
+- **Stream Type Options** :
+ - **Chat** : Standard conversational streaming
+ - **Form** : Structured form-based streaming
+ - **API Callback** : Integration with external systems
+
+## Generated Content
+
+- **Main Output** — Displays the AI-generated text response
+- **Scrollable Area** — Handle long-form content with scroll functionality
+- **Copy Functionality** — Easy copying of generated content
+- **Connection Point** — Output can feed into other agent nodes
+
+## Response Management
+
+- **Pagination** — Navigate through multiple response segments ("1 -1" navigation)
+- **Token Usage** — Track consumption displayed at top ("Tokens used: 0.975")
+- **Model Indicator** — Shows selected model and estimated word count
+
+## Logs Section
+
+- **Expandable Interface** — Click to view detailed execution logs
+- **Error Tracking** — Monitor any issues during generation
+- **Performance Metrics** — Review response times and token usage
+
+## Run Prompt Button
+
+- **Location** — Top-right corner of the interface
+- **Function** — Initiates AI text generation
+- **Visual Feedback** — Button provides immediate response when clicked
+- **Processing** — Shows generation progress and completion
+
+## Prompt Optimization
+
+- **Be Specific** — Clear, detailed prompts yield better results
+- **Provide Context** — Use Content and Context field for background information
+- **Set Expectations** — Use Instructions field to specify format and style
+- **Define Voice** — Use Persona field to establish tone and perspective
+
+## Model Selection Guidelines
+
+- **Anthropic Claude** — Best for reasoning, analysis, and thoughtful responses
+- **OpenAI GPT** — Excellent for creative writing and general tasks
+- **Gemini** — Strong performance across varied applications
+- **Open Source** — Cost-effective options for specific use cases
+- **Groq** — High-speed processing for real-time applications
+- **Perplexity** — Best when current web information is needed
+
+## Parameter Tuning
+
+- **Start Conservative** — Begin with default settings and adjust gradually
+- **Temperature Adjustment** — Lower for factual content, higher for creative tasks
+- **Token Management** — Balance response length with processing efficiency
+- **Streaming Benefits** — Enable streaming for long-form content generation
+
+## Agent Integration
+
+- **Input Connections** — Connect prompts, context, and instructions from other nodes
+- **Output Usage** — Generated text can feed into other processing nodes
+- **Multi-Model Agents** — Use different models for different types of content
+
+## Performance Optimization
+
+- **Model Efficiency** — Choose appropriate models for task complexity
+- **Token Management** — Monitor usage to optimize costs
+- **Streaming** — Use streaming for better user experience with long responses
+- **Caching** — Consider response caching for repeated similar prompts
+
+The AI Text Generator provides comprehensive text generation capabilities with extensive model choices and fine-tuned control options, enabling sophisticated content creation agents.
+
+---
+
+Related Articles
+
+- [Ai Image Generator](https://help.enhanced.ai/en/articles/9067918-ai-image-generator)
+- [Ai Audio Transcriber](https://help.enhanced.ai/en/articles/9077951-ai-audio-transcriber)
+- [Ai Music Generator](https://help.enhanced.ai/en/articles/9095784-ai-music-generator)
+- [Ai Video Generator](https://help.enhanced.ai/en/articles/9236585-ai-video-generator)
+- [Ai Model Switch](https://help.enhanced.ai/en/articles/9237145-ai-model-switch)
+
+---

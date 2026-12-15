@@ -1,0 +1,71 @@
+---
+title: "FluxBots: custom AI chat creation"
+description: "Build an AI chat interface backed by any FluxPrompt agent, then embed it anywhere."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **FluxBot** is a chat interface bound to a FluxPrompt agent. The chat message becomes the agent's input; the agent's output becomes the chat reply. Memory is preserved across turns so conversations hold context.
+
+## When to use one
+
+A FluxBot fits whenever the right UX for your flow is a conversation rather than a one-shot form submission:
+
+- An internal assistant that answers questions from an indexed [Large Memory](/nodes/data/large-memory/) pod.
+- A customer-facing support bot on a product page.
+- A guided workflow (lead qualification, scheduling) where the agent asks follow-ups.
+
+## Creating a FluxBot
+
+From the dashboard:
+
+1. Open **FluxBots** in the left menu.
+2. Click **Add FluxBot +**.
+3. Pick a template, or start from scratch, or use **Create with AI** — describe the bot in plain text and FluxPrompt generates the agent structure for you.
+
+Either path lands you on a canvas with the standard FluxBot wiring already in place.
+
+## Anatomy of a FluxBot
+
+Every FluxBot is an agent with the following nodes:
+
+- **Agent Global Node** (rainbow border) — entry point and config holder.
+- **API Input** — receives the incoming user message and metadata.
+- **AI Text Generator** — produces the reply. Its persona, instructions, and knowledge source live here.
+- **Small Memory** — holds the conversation so each turn sees prior exchanges.
+- **API Output** — returns the reply to the chat UI.
+
+You can insert any other node between Input and Output — [API Caller](/nodes/external/api-caller/), [Scripting](/nodes/functions/scripting/), or a whole sub-flow via [Agent Caller](/nodes/external/agent-caller/).
+
+## Configuring the reply
+
+The behavior of the bot is set on the **AI Text Generator**:
+
+- **Persona** — character and tone. One or two sentences.
+- **Instructions** — rules for the reply (format, do/don't, length).
+- **Content** — the knowledge the bot draws on. Connect [Large Memory](/nodes/data/large-memory/) here for RAG, or a plain Text Box for a static system prompt.
+
+## Memory
+
+The **Small Memory** node persists the conversation. It's keyed by the chat session, so each user has their own thread.
+
+<Aside type="tip">
+If a conversation turns into "repeat yourself" territory, inspect the Small Memory output in the canvas during a test run to confirm context is actually being retained.
+</Aside>
+
+To reset a thread, trigger the Small Memory's **Clear Entries** action — either from the node UI during testing, or via a scripted branch for a `/reset` command.
+
+## Testing
+
+The right-side chat panel on the canvas lets you talk to the FluxBot as you build it. Every message runs the flow end-to-end, so you can inspect what each node received and emitted.
+
+## Deploying
+
+Each FluxBot gets a hosted URL from its Agent Global Node settings. Embed that URL in your site, share the link directly, or hit the API endpoint from your own front-end.
+
+## Related
+
+- [Intro to FluxPrompt](/agents/intro-to-fluxprompt/) — the mental model for flows and nodes.
+- [Large Memory](/nodes/data/large-memory/) — knowledge source for Retrieval-Augmented bots.
+- [Small Memory](/nodes/data/small-memory/) — the per-session memory used by every FluxBot.
+- [FluxPrompt API Reference](/api-reference/fluxprompt-api/) — call the bot from your own code.

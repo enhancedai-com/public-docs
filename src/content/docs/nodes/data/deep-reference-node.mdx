@@ -1,0 +1,36 @@
+---
+title: Deep Reference Node
+description: "Read a specific field from a node in another flow, on the canvas, for use by the builder."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The **Deep Reference Node** (also called **Flow Data Caller**) lets a canvas pull a value out of a specific field on a specific node inside another flow. It's used while building — to copy a known value from one flow's node into the current flow's configuration.
+
+<Aside type="caution">
+This node is resolved by the **builder in the browser**, not by the runtime. Inside a running flow it produces **no output at all**: the run reports `completed`, the node stores only its own configuration, and nothing downstream can consume a result. Use it on the canvas as a lookup, not as a step a downstream node reads from.
+</Aside>
+
+## When to use it
+
+Use a Deep Reference Node when you want a value that already exists elsewhere in your workspace — the system prompt of a Text Generator in another flow, a URL from an API Caller, a saved model name — and you don't want to maintain a copy by hand.
+
+## Configuration
+
+| Field | Required | Description |
+|---|---|---|
+| `flowId` | yes | ID of the flow that owns the referenced node. |
+| `nodeId` | yes | ID of the node to read, within that flow. |
+| `field` | yes | Name of the field to read from the target node's data (e.g. `prompt`, `url`, `systemMessage`). |
+
+Open the source flow to copy its `flowId` from the URL and the target node's `nodeId` from the canvas inspector.
+
+## Output
+
+In the configuration shape, the node declares a `text` output carrying the resolved value. The builder uses it to populate the current flow at author time; at runtime the field stays unpopulated.
+
+## Related
+
+- [Agent Caller](/nodes/external/agent-caller/) — actually execute another flow as a step, with its result flowing downstream.
+- [Library Node](/nodes/data/library-node/) — reference and execute a reusable flow from the shared library.
+- [Pull Data](/nodes/data/pull-data/) — read a value from stored data instead of from another flow.

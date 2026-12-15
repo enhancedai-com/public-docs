@@ -1,0 +1,129 @@
+---
+title: "FluxPrompt MCP — Overview"
+description: "Connect Claude Desktop, Claude Code, Codex, OpenCode, Cursor, n8n, and other AI clients directly to your FluxPrompt workspace via the Model Context Protocol."
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## What is FluxPrompt MCP?
+
+**FluxPrompt MCP** is an inbound [Model Context Protocol](https://modelcontextprotocol.io) server. It lets external AI clients — Claude Desktop, Claude Code, Codex, OpenCode, Cursor, n8n, and others — connect to your FluxPrompt workspace and interact with your agents through natural language.
+
+Instead of navigating the FluxPrompt UI, your AI client can ask things like:
+
+- *"List all agents in my workspace"*
+- *"Show me the nodes inside the Invoice Parser agent"*
+- *"What node types does FluxPrompt support?"*
+
+## Authentication at a glance
+
+FluxPrompt MCP supports **two** authentication methods, and the right one depends on your client.
+
+<Aside type="note">
+**OAuth is the recommended method for users and developers in every environment** (local, dev, staging and production). Static keys remain for header-only and machine-to-machine clients such as n8n, CI and scripts.
+</Aside>
+
+- **OAuth 2.0** — you add the server URL as a connector, log in through a FluxPrompt consent screen, and pick one or more workspaces. No token is ever pasted. This is the **recommended** method everywhere: it is how Claude Desktop and Claude.ai connect (as a connector by HTTPS URL), and Claude Code / CLI, Codex, and Cursor support it too.
+- **Static service token** — any active member of a workspace generates a key (starts with `mcp_`) in [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens) and puts it in the `Authorization` header. This is for machine-to-machine clients, the CLI, Codex, OpenCode, Cursor, and n8n — clients that can't or shouldn't run a browser consent flow.
+
+| Client | OAuth | Static service token |
+|--------|-------|----------------------|
+| Claude Desktop | ✅ recommended | not supported |
+| Claude.ai | ✅ recommended | not supported |
+| Claude Code / CLI | ✅ recommended | ✅ supported |
+| Codex CLI | ✅ | ✅ |
+| OpenCode | limited | ✅ recommended |
+| Cursor | ✅ | ✅ |
+| n8n | partial | ✅ recommended |
+| Backend services (M2M) | ❌ (no browser) | ✅ |
+
+See [Authentication](/mcp/authentication/) for the full details.
+
+## Reading your workspace
+
+<CardGrid>
+  <LinkCard title="List your agents" href="/mcp/tools/agents-and-folders#list_agents" description="See every agent in your workspace — name, description, node count, and public URL." />
+  <LinkCard title="Inspect an agent" href="/mcp/tools/agents-and-folders#get_agent" description="Fetch the full structure of any agent: its nodes, edges, and configuration." />
+  <LinkCard title="Discover node types" href="/mcp/tools/nodes-and-edges#list_node_types" description="Browse all available node types with their input/output schemas." />
+</CardGrid>
+
+## Authoring and running
+
+Phase 2 adds the write surface: your AI client can build agents, wire nodes, snapshot versions and run
+flows. Every write tool is **dry-run by default** and needs an explicit `idempotencyKey` to apply, so
+nothing changes until you say so.
+
+<CardGrid>
+  <LinkCard title="Writing safely" href="/mcp/tools/writing-safely" description="Start here: dry-run, idempotency keys, version conflicts, and which copy of the agent you edit." />
+  <LinkCard title="Agents & folders" href="/mcp/tools/agents-and-folders" description="Create, rename, move and delete agents and the folders that hold them." />
+  <LinkCard title="Nodes & edges" href="/mcp/tools/nodes-and-edges" description="Add and patch nodes, and wire them so data actually flows — including the two-edge model." />
+  <LinkCard title="Versioning" href="/mcp/tools/versioning" description="Snapshot the working copy, list the history, publish a version to production." />
+  <LinkCard title="Running agents" href="/mcp/tools/running-agents" description="Dispatch a run, poll it for the result, cancel one in flight." />
+</CardGrid>
+
+<Aside type="note">
+  Write and execute tools need a key with the `write`/`execute` scopes **and** the matching workspace switches; see [Workspace-level switches](/mcp/authentication/#workspace-level-switches).
+</Aside>
+
+### Limits
+
+Each workspace has a daily run quota for `run_agent`, described under [`run_agent`](/mcp/tools/running-agents/#run_agent). Each key is also rate limited; the defaults are in [Environment variables](/mcp/environment-variables/).
+
+## How it works
+
+```
+Your AI client (Claude Desktop / Cursor / n8n)
+        │
+        │  JSON-RPC over HTTPS
+        │  OAuth session  or  Authorization: Bearer <service token>
+        ▼
+FluxPrompt MCP server  (mcp.fluxprompt.ai)
+        │
+        │  reads your workspace
+        ▼
+FluxPrompt API  ──▶  Your agents, nodes, and flows
+```
+
+1. You authenticate via **OAuth** (browser consent) or a **service token**, depending on your client.
+2. Your AI client connects to `https://mcp.fluxprompt.ai/mcp`.
+3. It calls tools — for example `list_agents`, `get_agent`, `list_node_types` — and gets structured responses. See the tool pages above for the full catalog.
+4. Every call is logged in the FluxPrompt audit trail.
+
+### Transport
+
+Streamable HTTP, JSON-RPC over `POST /mcp`. Transport details are in the [MCP server reference](/api-reference/mcp/mcp-server-oauth/).
+
+## Quick glossary
+
+| Term | Meaning |
+|------|---------|
+| **MCP** | Model Context Protocol — an open standard for connecting AI clients to external tools and data. |
+| **OAuth** | A browser-based consent flow where you log in to FluxPrompt and grant a client access to a workspace. No token is pasted. Recommended everywhere; how Claude Desktop and Claude.ai connect. |
+| **Service token** | A secret starting with `mcp_`, tied to one or more workspaces, generated in [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens). Sent in the `Authorization` header. Used by machine-to-machine clients, the CLI, and n8n. Different from your FluxPrompt API key. |
+| **Tool** | A named action the MCP server exposes (e.g. `list_agents`). Your AI client calls tools on your behalf. |
+| **Workspace** | Your company or team context in FluxPrompt. One authorization (OAuth or service token) can cover one workspace or several — see [Authentication](/mcp/authentication/#one-authorization-can-cover-multiple-workspaces). |
+| **Streamable HTTP** | The transport protocol FluxPrompt MCP uses. A single HTTPS endpoint that accepts JSON-RPC 2.0 requests. |
+
+## Before you start
+
+You will need:
+
+- A **FluxPrompt account** with at least one agent in your workspace.
+- Either an OAuth-capable client (Claude Desktop, Claude.ai, Claude Code, Codex, Cursor) or a **service token** from [**Settings → MCP Keys**](https://app.fluxprompt.ai/dashboard-beta?settings=mcpTokens) for token-based clients (OpenCode, n8n, backend services).
+- One of the supported AI clients installed.
+
+<Aside type="note">
+This guide assumes the FluxPrompt MCP server is at `https://mcp.fluxprompt.ai/mcp`. If your team uses a dedicated endpoint, use that instead.
+</Aside>
+
+## Connect your client
+
+<CardGrid>
+  <LinkCard title="Claude Desktop" href="/mcp/connect/claude-desktop" description="Add FluxPrompt to Claude Desktop in under 2 minutes." />
+  <LinkCard title="Claude Code" href="/mcp/connect/claude-code" description="Use FluxPrompt from the Claude Code CLI with OAuth, against production or localhost." />
+  <LinkCard title="Codex CLI" href="/mcp/connect/codex" description="Use FluxPrompt from the Codex terminal assistant, with OAuth or a service token." />
+  <LinkCard title="OpenCode" href="/mcp/connect/opencode" description="Add FluxPrompt to OpenCode with a service token." />
+  <LinkCard title="Cursor" href="/mcp/connect/cursor" description="Use FluxPrompt agents as context inside your editor." />
+  <LinkCard title="n8n" href="/mcp/connect/n8n" description="Automate FluxPrompt agent discovery inside n8n workflows." />
+  <LinkCard title="Local development" href="/mcp/connect/local-dev" description="Run the MCP server locally and point a client at it." />
+</CardGrid>
